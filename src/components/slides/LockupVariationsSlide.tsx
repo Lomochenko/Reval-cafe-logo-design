@@ -10,21 +10,21 @@ export function LockupVariationsSlide() {
 
   return (
     <SlideShell
-      number="07"
-      chapter="System Flexibility"
-      title="Logo Variations & Lockups"
-      subtitle="Seamless monochrome renders masked directly from your original artwork across approved brand grounds."
+      number="۰۸"
+      chapter="انعطاف هویت"
+      title="تنوع اجرا و پس‌زمینه‌ها"
+      subtitle="پیش‌نمایش یکپارچه و بدون کادر اضافه هر دو اتود روی چهار سطح رنگی مصوب برند."
       action={
         <div
           role="tablist"
-          aria-label="Select logo option"
+          aria-label="انتخاب اتود لوگو"
           className="inline-flex items-center p-1 bg-[#F2EDE6] border border-[#E2DBD2] rounded-md"
         >
           {(
             [
-              { id: 'both', label: 'Compare Both' },
-              { id: 'option-a', label: 'Option A' },
-              { id: 'option-b', label: 'Option B' },
+              { id: 'both', label: 'مقایسه هر دو' },
+              { id: 'option-a', label: 'اتود الف' },
+              { id: 'option-b', label: 'اتود ب' },
             ] as const
           ).map((tab) => (
             <button
@@ -58,18 +58,16 @@ export function LockupVariationsSlide() {
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <h2 className="font-display text-lg font-semibold leading-snug">
-                  {preset.label}
-                </h2>
+                <h2 className="text-lg font-bold leading-snug">{preset.label}</h2>
                 <p className="text-xs mt-0.5" style={{ color: preset.mutedHex }}>
-                  {preset.subtitle} · <span className="font-mono">{preset.bgHex}</span>
+                  {preset.subtitle} · <span className="ltr-code font-mono">{preset.bgHex}</span>
                 </p>
               </div>
               <span
-                className="font-mono text-[11px] tabular-nums shrink-0"
+                className="text-[11px] shrink-0"
                 style={{ color: preset.mutedHex }}
               >
-                Ink {preset.logoHex}
+                رنگ لوگو <span className="ltr-code font-mono">{preset.logoHex}</span>
               </span>
             </div>
 
@@ -82,7 +80,7 @@ export function LockupVariationsSlide() {
                 <div className="flex-1 h-24 sm:h-28 flex items-center justify-center">
                   <MaskedLogo
                     src={LOGO_OPTIONS['option-a'].src}
-                    alt={`Option A on ${preset.label}`}
+                    alt={`اتود الف روی ${preset.label}`}
                     color={preset.logoHex}
                     onDarkFallback={preset.id !== 'paper'}
                     className="max-h-full max-w-full object-contain"
@@ -93,7 +91,7 @@ export function LockupVariationsSlide() {
                 <div className="flex-1 h-24 sm:h-28 flex items-center justify-center">
                   <MaskedLogo
                     src={LOGO_OPTIONS['option-b'].src}
-                    alt={`Option B on ${preset.label}`}
+                    alt={`اتود ب روی ${preset.label}`}
                     color={preset.logoHex}
                     onDarkFallback={preset.id !== 'paper'}
                     className="max-h-full max-w-full object-contain"

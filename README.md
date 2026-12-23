@@ -1,14 +1,15 @@
-# Reval Cafe — Corporate Brand Identity Presentation
+# کافه روال — ارائه هویت بصری و طراحی لوگو
 
-A clean, shareable corporate presentation deck introducing Reval Cafe's refined **Rich Cherry (`#6B0F1A`)** brand palette, side-by-side mascot logo concepts (**Option A** and **Option B**), logo surface variations, and real-world cafe mockups.
+ارائه تعاملی و سازمانی (فارسی / راست‌به‌چپ با فونت وزیرمتن) برای معرفی برند **کافه روال (Reval Cafe)**، ایده‌پردازی و مقایسه دو اتود نهایی لوگو، سیستم رنگی قرمز گیلاسی (**#6B0F1A**) و ماکاپ‌های واقعی سردر، شیشه، پیشبند، ساک پارچه‌ای و یونیفرم.
 
-## Highlights
+## ویژگی‌های کلیدی
 
-- **Refined Cherry Palette**: Interactive comparison lifting the original deep maroon (`#470206`) to a lighter, more legible rich cherry (`#6B0F1A`) with RGB values and WCAG contrast specs.
-- **Equal Mascot Showcase**: Dedicated spotlight slides and a balanced head-to-head comparison for **Option A (Young Scarfed Woman)** and **Option B (Retro Grandma)**.
-- **Exact Logo Variation Engine**: Automatically masks both original logo assets in the browser so every mark renders seamlessly on cherry, original maroon, archival paper, and espresso charcoal grounds.
-- **Photorealistic Mockups**: Storefront signage, illuminated blade signs, frosted glass window decal, embroidered barista aprons, canvas tote bag, and crew uniform shirt—all inspectable in a high-resolution lightbox.
-- **Slide Deck + Grid Overview**: Full keyboard navigation (`←` / `→` / `Space`), Grid Overview Mode (`G` or `Esc`), URL-hash deep linking (`#slide-3`), and Fullscreen presenting.
+- **معرفی جامع برند و فلسفه طراحی**: روایت کامل از شخصیت کافه روال، ساختار نشان تجاری و دلایل انتخاب تصویرسازی رترو در کنار تایپوگرافی قدرتمند `RE VAL`.
+- **بررسی برابر دو اتود لوگو**: معرفی اختصاصی و مقایسه بی‌طرفانه **اتود الف (بانوی جوان با روسری)** و **اتود ب (مادربزرگ رترو)**.
+- **سیستم رنگی قرمز گیلاسی (`#6B0F1A`)**: معرفی پالت اصلی و رنگ‌های مکمل همراه با قابلیت کپی سریع کدهای رنگی و امکان مقایسه با رنگ مرجع تیره (`#470206`).
+- **تنوع اجرا روی چهار پس‌زمینه**: نمایش خودکار و دقیق هر دو لوگو روی قرمز گیلاسی، کاغذ استخوانی، زغالی اسپرسو و آلبالویی مرجع.
+- **ماکاپ‌های واقع‌گرایانه با بزرگ‌نمایی**: تابلو نما و سردر، استیکر شیشه وینیل، پیشبندهای باریستا، ساک پارچه‌ای و تیشرت یونیفرم تیم.
+- **ناوبری صفحه‌کلید و نمای کلی (Grid Overview)**: ۱۲ اسلاید استاندارد با جهت راست‌به‌چپ (`RTL`)، کلید `G` برای مرور سریع، لینک مستقیم به هر اسلاید (`#slide-3`) و حالت تمام‌صفحه.
 
 ## Local Development
 

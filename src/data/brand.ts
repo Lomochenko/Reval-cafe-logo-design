@@ -4,7 +4,6 @@ export interface ColorToken {
   role: string;
   hex: string;
   rgb: string;
-  cmyk: string;
   contrastLabel: string;
   textColor: string;
   note: string;
@@ -24,7 +23,7 @@ export interface LogoOption {
 }
 
 export interface SurfacePreset {
-  id: 'cherry' | 'original' | 'paper' | 'charcoal';
+  id: 'cherry' | 'paper' | 'charcoal' | 'original';
   label: string;
   subtitle: string;
   bgHex: string;
@@ -60,173 +59,229 @@ export interface SlideDefinition {
   summary: string;
 }
 
+export interface BrandPillar {
+  number: string;
+  title: string;
+  body: string;
+}
+
+export interface DesignAnatomyItem {
+  number: string;
+  label: string;
+  title: string;
+  description: string;
+}
+
+const FA_DIGITS = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+
+export function toFaDigits(value: string | number): string {
+  return String(value).replace(/\d/g, (digit) => FA_DIGITS[Number(digit)]);
+}
+
+export const BRAND_PILLARS: BrandPillar[] = [
+  {
+    number: '۰۱',
+    title: 'اصالت روزمره و مهمان‌نوازی گرم',
+    body: 'کافه روال صرفاً یک ایستگاه فروش قهوه نیست؛ فضایی است برای مکث در میانه شلوغی شهر، با حال‌وهوایی صمیمی، باوقار و به‌یادماندنی.',
+  },
+  {
+    number: '۰۲',
+    title: 'شخصیت متمایز و داستان‌گو',
+    body: 'به‌جای تکیه بر نشانه‌های تکراری مثل دانه قهوه، برند با یک شخصیت مصور رترو و با‌وقار تعریف می‌شود که در همان نگاه اول ارتباط انسانی برقرار می‌کند.',
+  },
+  {
+    number: '۰۳',
+    title: 'ساختار حرفه‌ای و آماده توسعه',
+    body: 'سیستم بصری طوری طراحی شده که روی تابلو سردر، شیشه مغازه، پیشبند باریستا، بسته‌بندی و فضای دیجیتال یکپارچگی کامل داشته باشد.',
+  },
+];
+
+export const LOGO_ANATOMY: DesignAnatomyItem[] = [
+  {
+    number: '۰۱',
+    label: 'کاراکتر اصلی',
+    title: 'شخصیت رترو با روسری خال‌دار و عینک آفتابی',
+    description:
+      'چهره‌ای با اعتمادبه‌نفس، کمی شوخ‌طبع و کاملاً متمایز که به کافه روال چهره و هویت زنده می‌بخشد و برند را در ذهن مخاطب ماندگار می‌کند.',
+  },
+  {
+    number: '۰۲',
+    label: 'امضای قهوه',
+    title: 'فنجان بخارآلود در دست شخصیت',
+    description:
+      'بدون شلوغی بصری و نمادهای کلیشه‌ای، نوع فعالیت کافه را در یک نگاه منتقل می‌کند و حس تازگی و گرمای سرویس صبحگاهی را القا می‌کند.',
+  },
+  {
+    number: '۰۳',
+    label: 'تایپوگرافی برند',
+    title: 'چیدمان دوخطی و محکم RE VAL',
+    description:
+      'نام برند با فونت سنگین و ساختارمند در دو ردیف قرار گرفته تا از فاصله دور روی سردر و تابلو پرچمی کاملاً خوانا باشد و با کاراکتر تعادل بسازد.',
+  },
+];
+
 export const BRAND_COLORS: ColorToken[] = [
   {
     id: 'refined-cherry',
-    name: 'Refined Cherry',
-    role: 'Primary Brand Accent',
+    name: 'قرمز گیلاسی روال',
+    role: 'رنگ اصلی برند',
     hex: '#6B0F1A',
     rgb: '107, 15, 26',
-    cmyk: '25, 96, 80, 42',
-    contrastLabel: '11.4:1 with Cream',
+    contrastLabel: 'کنتراست ۱۱.۴ به ۱ (AAA)',
     textColor: '#FAF6F0',
-    note: 'Slightly lifted from the original maroon for warmer daylight presence on painted signage, fabric embroidery, and screen.',
-  },
-  {
-    id: 'original-maroon',
-    name: 'Original Maroon',
-    role: 'Reference Baseline',
-    hex: '#470206',
-    rgb: '71, 2, 6',
-    cmyk: '42, 96, 86, 68',
-    contrastLabel: '16.4:1 with White',
-    textColor: '#FAF6F0',
-    note: 'Previous ultra-deep background tone; tends to read near-black under dim street lighting or matte fabric printing.',
+    note: 'رنگ امضای کافه روال؛ گرم، باوقار و کاملاً شاخص که هم در نور روز روی تابلو سردر و هم در گلدوزی پارچه به‌روشنی دیده می‌شود.',
   },
   {
     id: 'archival-paper',
-    name: 'Archival Paper',
-    role: 'Primary Presentation Ground',
+    name: 'کاغذ استخوانی',
+    role: 'پس‌زمینه روشن و منو',
     hex: '#FBF9F5',
     rgb: '251, 249, 245',
-    cmyk: '1, 1, 3, 0',
-    contrastLabel: '11.7:1 with Cherry',
+    contrastLabel: 'کنتراست ۱۱.۷ به ۱ با گیلاسی',
     textColor: '#1C1917',
-    note: 'Clean warm off-white canvas for menus, tote bags, light-mode lockups, and printed corporate documentation.',
+    note: 'بستر تمیز و گرم برای چاپ منو، ساک‌های پارچه‌ای نچرال، پیشبند کرم و مکاتبات رسمی سازمانی.',
   },
   {
     id: 'limestone',
-    name: 'Soft Limestone',
-    role: 'Secondary Surface',
+    name: 'سنگ‌آهکی ملایم',
+    role: 'سطح کمکی و معماری',
     hex: '#F2EDE6',
     rgb: '242, 237, 230',
-    cmyk: '4, 5, 8, 0',
-    contrastLabel: '10.6:1 with Ink',
+    contrastLabel: 'کنتراست ۱۰.۶ به ۱ با زغالی',
     textColor: '#1C1917',
-    note: 'Subtle architectural surface mirroring natural cafe stonework and framing photography without visual noise.',
+    note: 'الهام‌گرفته از مصالح طبیعی نمای کافه برای کادربندی ملایم تصاویر، کارت‌ها و فضاهای استراحت بصری.',
   },
   {
     id: 'espresso-ink',
-    name: 'Espresso Charcoal',
-    role: 'Body Copy & Dark Lockup',
+    name: 'زغالی اسپرسو',
+    role: 'متن اصلی و نسخه تک‌رنگ',
     hex: '#1C1917',
     rgb: '28, 25, 23',
-    cmyk: '71, 68, 70, 82',
-    contrastLabel: '16.8:1 on Paper',
+    contrastLabel: 'کنتراست ۱۶.۸ به ۱ روی کاغذ',
     textColor: '#FAF6F0',
-    note: 'Warm near-black neutral reserved for editorial typography, bronze window frames, and single-color alternate marks.',
+    note: 'جایگزین گرم مشکی مطلق برای تایپوگرافی خوانا، قاب برنزی پنجره‌ها و چاپ‌های تک‌رنگ اقتصادی.',
+  },
+  {
+    id: 'original-maroon',
+    name: 'آلبالویی تیره (مرجع)',
+    role: 'مقایسه با تن تیره‌تر اولیه',
+    hex: '#470206',
+    rgb: '71, 2, 6',
+    contrastLabel: 'کنتراست ۱۶.۴ به ۱ با سفید',
+    textColor: '#FAF6F0',
+    note: 'تن اولیه پیشین که در سایه یا چاپ مات بیش از حد به مشکی متمایل می‌شد و برای اجرای نهایی به #6B0F1A ارتقا یافت.',
   },
 ];
 
 export const LOGO_OPTIONS: Record<'option-a' | 'option-b', LogoOption> = {
   'option-a': {
     id: 'option-a',
-    code: 'Option A',
-    title: 'Young Scarfed Woman',
-    shortTitle: 'Scarfed Woman',
+    code: 'اتود الف',
+    title: 'بانوی جوان با روسری',
+    shortTitle: 'بانوی جوان',
     src: '/assets/aistudio/Retro_Scarfed_Coffee_Shop_Logo_8f35d45e.png',
-    tagline: 'Sharp, contemporary charm with classic cafe poise.',
+    tagline: 'وقار مدرن با چاشنی نوستالژی و جذابیت امروزی.',
     description:
-      'Features a poised young mascot in a dotted headscarf, dark sunglasses, and collared shirt holding a steaming cup alongside the stacked RE VAL wordmark.',
+      'شخصیتی جوان، خوش‌استایل و مصمم با روسری خال‌دار، عینک آفتابی و یقه پیراهن کلاسیک که فنجان داغ قهوه را در کنار نوشتار متراکم RE VAL نگه داشته است.',
     traits: [
-      'Clean open silhouette that reads effortlessly at small sizes',
-      'Balanced, modern appeal suited to younger urban coffee crowds',
-      'Crisp collar and earring geometry translate cleanly to embroidery',
+      'خطوط بازتر و خلوت‌تر که در اندازه‌های کوچک و پروفایل دیجیتال به‌خوبی خوانا می‌مانند.',
+      'حس‌و‌حال مدرن و شهری که به‌طور ویژه با مخاطبان جوان، خلاق و شاغل ارتباط می‌گیرد.',
+      'هندسه تمیز یقه و گوشواره‌ها اجرای بسیار دقیقی روی گلدوزی پارچه و برش وینیل ایجاد می‌کند.',
     ],
-    bestFor: ['Vinyl window decals', 'Minimal canvas tote bags', 'Digital social profiles'],
-    visualFocus: 'Contemporary Heritage',
+    bestFor: ['استیکر شیشه وینیل', 'ساک پارچه‌ای مینیمال', 'هویت دیجیتال و شبکه‌های اجتماعی'],
+    visualFocus: 'اصالت معاصر',
   },
   'option-b': {
     id: 'option-b',
-    code: 'Option B',
-    title: 'Retro Grandma',
-    shortTitle: 'Retro Grandma',
+    code: 'اتود ب',
+    title: 'مادربزرگ رترو',
+    shortTitle: 'مادربزرگ رترو',
     src: '/assets/aistudio/Retro_Grandma_Coffee_Shop_Logo_7923ac90.png',
-    tagline: 'Unmistakable personality rooted in neighborhood warmth.',
+    tagline: 'شخصیتی فراموش‌نشدنی، گرم و ریشه‌دار در فرهنگ کافه‌نشینی.',
     description:
-      'Features a confident retro grandmother in a tied polka-dot headscarf and sunglasses holding a hot cup, pairing playful nostalgia with bold stacked typography.',
+      'کاراکتری باحال و بااعتمادبه‌نفس از یک مادربزرگ رترو با روسری گره‌زده خال‌دار و عینک تیره که گرمی مهمان‌نوازی سنتی را با طنز و جسارت مدرن پیوند می‌دهد.',
     traits: [
-      'High memorability and instant word-of-mouth character recognition',
-      'Rich expressive line work that anchors illuminated blade signage',
-      'Evokes generational hospitality, ritual, and everyday comfort',
+      'به‌شدت به‌یادماندنی است و قدرت بالای وایرال‌شدن و معرفی دهان‌به‌دهان میان مشتریان دارد.',
+      'جزئیات شخصیتی پرانرژی که روی تابلوهای پرچمی و سردر خیابان نگاه رهگذران را متوقف می‌کند.',
+      'حس تجربه، صمیمیت بین‌نسلی و پایبندی به یک روتین دلنشین روزانه را تداعی می‌کند.',
     ],
-    bestFor: ['Illuminated street signs', 'Cherry staff aprons', 'Crew uniform shirts'],
-    visualFocus: 'Character Storytelling',
+    bestFor: ['تابلو پرچمی خیابانی', 'پیشبند قرمز گیلاسی باریستا', 'تیشرت و یونیفرم کلکسیونری تیم'],
+    visualFocus: 'داستان‌گویی کاراکترمحور',
   },
 };
 
 export const COMPARISON_ROWS: ComparisonRow[] = [
   {
-    dimension: 'Brand Personality',
-    optionA: 'Poised, stylish, modern retro',
-    optionB: 'Witty, bold, unmistakable warmth',
+    dimension: 'شخصیت برند',
+    optionA: 'شیک، باوقار، رتروی امروزی',
+    optionB: 'جسور، صمیمی، شوخ‌طبع و ماندگار',
   },
   {
-    dimension: 'Target Audience Feel',
-    optionA: 'Creative professionals & daily commuters',
-    optionB: 'Broad neighborhood & family appeal',
+    dimension: 'مخاطب هدف غالب',
+    optionA: 'متخصصان خلاق و مشتریان روزانه شهری',
+    optionB: 'مخاطبان متنوع محلی و خانوادگی',
   },
   {
-    dimension: 'Signage Legibility',
-    optionA: 'Very crisp at medium and long distance',
-    optionB: 'Strong silhouette with memorable focal hook',
+    dimension: 'خوانایی در تابلو سردر',
+    optionA: 'بسیار تمیز در فواصل متوسط و دور',
+    optionB: 'سیلوئت قدرتمند با نقطه کانونی جذاب',
   },
   {
-    dimension: 'Small-Scale / Digital Use',
-    optionA: 'Slightly fewer fine internal facial strokes',
-    optionB: 'Slightly denser facial lines under 24 mm',
+    dimension: 'اجرا در ابعاد کوچک و دیجیتال',
+    optionA: 'جزئیات صورت ساده‌تر و بازتر',
+    optionB: 'خطوط چهره کمی متراکم‌تر زیر ۲۴ میلی‌متر',
   },
   {
-    dimension: 'Apparel & Merch Appeal',
-    optionA: 'Clean editorial look on natural canvas',
-    optionB: 'Playful collectible statement on cherry cotton',
+    dimension: 'جذابیت روی پوشاک و مرچ',
+    optionA: 'ظاهر ادیتوریال و مینیمال روی کتان کرم',
+    optionB: 'جلوه کلکسیونری و متمایز روی پارچه گیلاسی',
   },
 ];
 
 export const SURFACE_PRESETS: SurfacePreset[] = [
   {
     id: 'cherry',
-    label: 'Refined Cherry',
-    subtitle: 'Primary',
+    label: 'قرمز گیلاسی روال',
+    subtitle: 'اجرای اصلی',
     bgHex: '#6B0F1A',
     logoHex: '#FFFFFF',
     textHex: '#FAF6F0',
     mutedHex: '#E6CDD0',
     borderHex: 'rgba(250, 246, 240, 0.16)',
-    usageNote: 'Default exterior fascia, blade signs, cherry aprons, and crew uniforms.',
-  },
-  {
-    id: 'original',
-    label: 'Original Maroon',
-    subtitle: 'Baseline',
-    bgHex: '#470206',
-    logoHex: '#FFFFFF',
-    textHex: '#FAF6F0',
-    mutedHex: '#D8B7BA',
-    borderHex: 'rgba(250, 246, 240, 0.14)',
-    usageNote: 'Reference baseline from initial artwork to evaluate the tonal lift.',
+    usageNote: 'کاربرد پیش‌فرض برای سردر، تابلو پرچمی، پیشبند و تیشرت یونیفرم تیم.',
   },
   {
     id: 'paper',
-    label: 'Archival Paper',
-    subtitle: 'Light Mode',
+    label: 'کاغذ استخوانی',
+    subtitle: 'نسخه روشن',
     bgHex: '#FBF9F5',
     logoHex: '#6B0F1A',
     textHex: '#1C1917',
     mutedHex: '#5C534E',
     borderHex: '#E2DBD2',
-    usageNote: 'Natural canvas totes, cream barista aprons, printed menus, and corporate stationery.',
+    usageNote: 'ساک‌های پارچه‌ای نچرال، پیشبند کرم، منوهای چاپی و سربرگ‌های رسمی.',
   },
   {
     id: 'charcoal',
-    label: 'Espresso Ink',
-    subtitle: 'Monochrome',
+    label: 'زغالی اسپرسو',
+    subtitle: 'نسخه تک‌رنگ',
     bgHex: '#1C1917',
     logoHex: '#FAF6F0',
     textHex: '#FAF6F0',
     mutedHex: '#B8B0AA',
     borderHex: 'rgba(250, 246, 240, 0.14)',
-    usageNote: 'Secondary evening signage, matte dark accents, or single-ink monochrome printing.',
+    usageNote: 'تابلوهای شبانه، بسته‌بندی ویژه و چاپ‌های تک‌رنگ متمایز.',
+  },
+  {
+    id: 'original',
+    label: 'آلبالویی تیره',
+    subtitle: 'مرجع مقایسه',
+    bgHex: '#470206',
+    logoHex: '#FFFFFF',
+    textHex: '#FAF6F0',
+    mutedHex: '#D8B7BA',
+    borderHex: 'rgba(250, 246, 240, 0.14)',
+    usageNote: 'تن تیره‌تر اولیه برای مقایسه میزان شفافیت و روشنی قرمز گیلاسی #6B0F1A.',
   },
 ];
 
@@ -234,30 +289,30 @@ export const STOREFRONT_MOCKUPS: MockupAsset[] = [
   {
     id: 'storefront-a',
     category: 'storefront',
-    title: 'Option A — Facade & Blade Sign',
-    optionLabel: 'Option A · Scarfed Woman',
-    surfaceLabel: 'Painted aluminum fascia in #6B0F1A',
-    specNote: 'Daytime facade view pairing warm limestone masonry, dark bronze glazing, and crisp white cut-out lettering on Refined Cherry.',
+    title: 'اتود الف — تابلو سردر و پرچمی',
+    optionLabel: 'اتود الف · بانوی جوان با روسری',
+    surfaceLabel: 'نمای آلومینیومی مات با رنگ #6B0F1A',
+    specNote: 'ترکیب سنگ‌آهکی روشن، قاب برنزی تیره و حروف سفید برجسته روی پس‌زمینه قرمز گیلاسی در نور طبیعی صبح.',
     src: '/src/assets/images/mockup_storefront_a_1798011484507.jpg',
     aspectClass: 'aspect-[16/9]',
   },
   {
     id: 'storefront-b',
     category: 'storefront',
-    title: 'Option B — Facade & Blade Sign',
-    optionLabel: 'Option B · Retro Grandma',
-    surfaceLabel: 'Painted aluminum fascia in #6B0F1A',
-    specNote: 'Identical architectural frame demonstrating Option B’s street-level memorability and stacked vertical blade sign readability.',
+    title: 'اتود ب — تابلو سردر و پرچمی',
+    optionLabel: 'اتود ب · مادربزرگ رترو',
+    surfaceLabel: 'نمای آلومینیومی مات با رنگ #6B0F1A',
+    specNote: 'اجرای کاملاً هم‌سنگ در همان قاب معماری برای سنجش قدرت جذب مخاطب و خوانایی تابلو پرچمی عمودی.',
     src: '/src/assets/images/mockup_storefront_b_1798011485718.jpg',
     aspectClass: 'aspect-[16/9]',
   },
   {
     id: 'window-decal',
     category: 'storefront',
-    title: 'Frosted Vinyl Window Decal',
-    optionLabel: 'Exterior glass application',
-    surfaceLabel: 'Matte white cut vinyl',
-    specNote: 'Zero background box — pure white contour-cut vinyl preserves natural sightlines into the warm wood interior during morning service.',
+    title: 'استیکر شیشه وینیل مات',
+    optionLabel: 'اجرای بیرونی روی شیشه نما',
+    surfaceLabel: 'برش وینیل سفید بدون کادر',
+    specNote: 'اجرای تمیز و برش‌خورده دور تا دور کاراکتر بدون پس‌زمینه مربعی که دید به فضای گرم داخلی کافه را حفظ می‌کند.',
     src: '/src/assets/images/mockup_window_decal_1798011486566.jpg',
     aspectClass: 'aspect-[4/3]',
   },
@@ -267,106 +322,118 @@ export const APPAREL_MOCKUPS: MockupAsset[] = [
   {
     id: 'apron-a',
     category: 'apparel',
-    title: 'Barista Apron — Natural Canvas',
-    optionLabel: 'Option A · Scarfed Woman',
-    surfaceLabel: 'Cherry #6B0F1A thread on cream canvas',
-    specNote: 'Heavyweight cotton canvas with matte bronze hardware, refined cherry waist strap, and direct chest embroidery without a patch border.',
+    title: 'پیشبند باریستا — کتان کرم',
+    optionLabel: 'اتود الف · بانوی جوان با روسری',
+    surfaceLabel: 'گلدوزی قرمز گیلاسی #6B0F1A روی کتان طبیعی',
+    specNote: 'پارچه ضخیم کتان با یراق برنزی مات، بند کمر گیلاسی و گلدوزی مستقیم لوگو بدون هیچ وصله یا پس‌زمینه اضافه.',
     src: '/src/assets/images/mockup_apron_a_1798011488819.jpg',
     aspectClass: 'aspect-[3/4]',
   },
   {
     id: 'apron-b',
     category: 'apparel',
-    title: 'Barista Apron — Refined Cherry',
-    optionLabel: 'Option B · Retro Grandma',
-    surfaceLabel: 'White thread on #6B0F1A cherry canvas',
-    specNote: 'Full-saturation cherry uniform canvas paired with brass clasps and crisp white thread delivering maximum counter visibility.',
+    title: 'پیشبند باریستا — قرمز گیلاسی',
+    optionLabel: 'اتود ب · مادربزرگ رترو',
+    surfaceLabel: 'گلدوزی سفید خالص روی پارچه #6B0F1A',
+    specNote: 'پارچه تمام‌رنگ قرمز گیلاسی با قفل‌های برنجی و نخ سفید پرکنتراست برای بیشترین دید پشت بار قهوه.',
     src: '/src/assets/images/mockup_apron_b_1798011489292.jpg',
     aspectClass: 'aspect-[3/4]',
   },
   {
     id: 'tote-uniform',
     category: 'apparel',
-    title: 'Canvas Tote & Crew Uniform Kit',
-    optionLabel: 'Option A Tote · Option B Shirt',
-    surfaceLabel: 'Screen-printed cotton goods',
-    specNote: 'Coordinated team and merchandise kit showing both mascots in single-ink screen printing across natural canvas and cherry cotton.',
+    title: 'ساک پارچه‌ای و تیشرت یونیفرم',
+    optionLabel: 'ساک اتود الف · تیشرت اتود ب',
+    surfaceLabel: 'چاپ سیلک تک‌رنگ روی کتان سنگین',
+    specNote: 'پک هماهنگ فروشگاهی و یونیفرم کارکنان که هر دو کاراکتر را در چاپ تک‌رنگ روی کتان کرم و گیلاسی به نمایش می‌گذارد.',
     src: '/src/assets/images/mockup_tote_uniform_1798011487006.jpg',
     aspectClass: 'aspect-[4/3]',
   },
 ];
 
-export const ALL_MOCKUPS: MockupAsset[] = [...STOREFRONT_MOCKUPS, ...APPAREL_MOCKUPS];
-
 export const SLIDES: SlideDefinition[] = [
   {
     id: 'cover',
-    number: '01',
-    title: 'Reval Cafe Identity',
-    chapter: 'Opening',
-    summary: 'Corporate brand presentation introducing the refined cherry palette and mascot logo options.',
+    number: '۰۱',
+    title: 'هویت بصری کافه روال',
+    chapter: 'آغاز ارائه',
+    summary: 'معرفی برند، فلسفه طراحی لوگو و دو اتود پیشنهادی.',
   },
   {
-    id: 'context',
-    number: '02',
-    title: 'Executive Context',
-    chapter: 'Introduction',
-    summary: 'Brief overview of the tonal refinement and how our team will review Option A and Option B.',
+    id: 'brand-intro',
+    number: '۰۲',
+    title: 'معرفی برند کافه روال',
+    chapter: 'شناخت برند',
+    summary: 'داستان، شخصیت و ارزش‌های محوری که هویت بصری بر پایه آن شکل گرفته است.',
   },
   {
-    id: 'palette',
-    number: '03',
-    title: 'Refined Cherry Palette',
-    chapter: 'Color System',
-    summary: 'Side-by-side comparison lifting original maroon #470206 to rich cherry #6B0F1A.',
+    id: 'logo-concept',
+    number: '۰۳',
+    title: 'ایده و آناتومی طراحی لوگو',
+    chapter: 'فلسفه طراحی',
+    summary: 'ساختار کاراکتر مصور، نماد قهوه و تایپوگرافی قدرتمند RE VAL.',
   },
   {
     id: 'option-a',
-    number: '04',
-    title: 'Option A — Scarfed Woman',
-    chapter: 'Logo Concepts',
-    summary: 'Dedicated spotlight examining the young scarfed woman mark and brand voice.',
+    number: '۰۴',
+    title: 'اتود الف — بانوی جوان با روسری',
+    chapter: 'اتودهای لوگو',
+    summary: 'معرفی کامل ویژگی‌ها، لحن و بهترین کاربردهای اتود الف.',
   },
   {
     id: 'option-b',
-    number: '05',
-    title: 'Option B — Retro Grandma',
-    chapter: 'Logo Concepts',
-    summary: 'Dedicated spotlight examining the retro grandma mark and brand voice.',
+    number: '۰۵',
+    title: 'اتود ب — مادربزرگ رترو',
+    chapter: 'اتودهای لوگو',
+    summary: 'معرفی کامل ویژگی‌ها، لحن و بهترین کاربردهای اتود ب.',
   },
   {
     id: 'comparison',
-    number: '06',
-    title: 'Head-to-Head Comparison',
-    chapter: 'Evaluation',
-    summary: 'Equal-scale view and side-by-side evaluation criteria across signage and apparel.',
+    number: '۰۶',
+    title: 'مقایسه دو اتود لوگو',
+    chapter: 'ارزیابی برابر',
+    summary: 'بررسی هم‌وزن دو اتود در معیارهای کلیدی تابلو، دیجیتال و پوشاک.',
+  },
+  {
+    id: 'palette',
+    number: '۰۷',
+    title: 'سیستم رنگی برند',
+    chapter: 'پالت رنگی',
+    summary: 'معرفی قرمز گیلاسی #6B0F1A، رنگ‌های مکمل و مقایسه با تن مرجع.',
   },
   {
     id: 'variations',
-    number: '07',
-    title: 'Logo Variations & Lockups',
-    chapter: 'System Flexibility',
-    summary: 'Interactive preview across cherry, baseline maroon, archival paper, and charcoal.',
+    number: '۰۸',
+    title: 'تنوع اجرا و پس‌زمینه‌ها',
+    chapter: 'انعطاف هویت',
+    summary: 'پیش‌نمایش تعاملی هر دو لوگو روی چهار بستر رنگی مصوب.',
   },
   {
     id: 'storefronts',
-    number: '08',
-    title: 'Storefront Signage & Decals',
-    chapter: 'In Context',
-    summary: 'Architectural facades, blade signs, and frosted vinyl window decal mockups.',
+    number: '۰۹',
+    title: 'ماکاپ سردر و شیشه مغازه',
+    chapter: 'اجرای محیطی',
+    summary: 'تصویر واقعی تابلو نما، تابلو پرچمی و استیکر وینیل شیشه.',
   },
   {
     id: 'apparel',
-    number: '09',
-    title: 'Aprons, Totes & Uniforms',
-    chapter: 'In Context',
-    summary: 'Embroidered barista aprons, natural canvas tote bag, and cherry crew uniform shirt.',
+    number: '۱۰',
+    title: 'ماکاپ پیشبند، ساک و یونیفرم',
+    chapter: 'اجرای محیطی',
+    summary: 'گلدوزی پیشبند باریستا، ساک پارچه‌ای کتان و تیشرت تیم.',
   },
   {
     id: 'guidelines',
-    number: '10',
-    title: 'Guidelines & Next Steps',
-    chapter: 'Rollout',
-    summary: 'Clearspace rules, minimum sizing, and team alignment summary.',
+    number: '۱۱',
+    title: 'استانداردهای اجرایی لوگو',
+    chapter: 'راهنمای کاربرد',
+    summary: 'قانون حریم امن و حداقل ابعاد مجاز در چاپ و دیجیتال.',
+  },
+  {
+    id: 'closing',
+    number: '۱۲',
+    title: 'جمع‌بندی و گام‌های بعدی',
+    chapter: 'پایان ارائه',
+    summary: 'مسیر انتخاب نهایی و اشتراک‌گذاری با تمام اعضای تیم.',
   },
 ];

@@ -4,10 +4,8 @@ import { BRAND_COLORS, LOGO_OPTIONS } from '../../data/brand';
 import { MaskedLogo } from '../MaskedLogo';
 import { SlideShell } from '../SlideShell';
 
-type CompareMode = 'split' | 'refined' | 'original';
-
 export function PaletteEvolutionSlide() {
-  const [compareMode, setCompareMode] = useState<CompareMode>('split');
+  const [showBaselineCompare, setShowBaselineCompare] = useState(false);
   const [copiedHex, setCopiedHex] = useState<string | null>(null);
 
   const handleCopy = (hex: string) => {
@@ -20,53 +18,97 @@ export function PaletteEvolutionSlide() {
 
   return (
     <SlideShell
-      number="03"
-      chapter="Color System"
-      title="Refined Cherry Palette"
-      subtitle="A measured tonal shift from ultra-deep maroon (#470206) to rich cherry (#6B0F1A) for improved clarity and warmth."
+      number="۰۷"
+      chapter="پالت رنگی"
+      title="سیستم رنگی برند"
+      subtitle="قرمز گیلاسی (#6B0F1A) رنگ اصلی و امضای کافه روال است؛ در کنار بسترهای خنثی گرم برای خوانایی و وقار در تمام نقاط تماس."
       action={
-        <div
-          role="tablist"
-          aria-label="Color comparison view"
-          className="inline-flex items-center p-1 bg-[#F2EDE6] border border-[#E2DBD2] rounded-md"
-        >
-          {(
-            [
-              { id: 'split', label: 'Split View' },
-              { id: 'refined', label: 'Refined #6B0F1A' },
-              { id: 'original', label: 'Original #470206' },
-            ] as const
-          ).map((tab) => (
-            <button
-              key={tab.id}
-              role="tab"
-              aria-selected={compareMode === tab.id}
-              type="button"
-              onClick={() => setCompareMode(tab.id)}
-              className={`px-3 py-1.5 text-xs font-medium rounded-sm transition-colors whitespace-nowrap shrink-0 ${
-                compareMode === tab.id
-                  ? 'bg-[#FBF9F5] text-[#6B0F1A] shadow-xs'
-                  : 'text-[#5C534E] hover:text-[#1C1917]'
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
+        <div className="inline-flex items-center p-1 bg-[#F2EDE6] border border-[#E2DBD2] rounded-md">
+          <button
+            type="button"
+            onClick={() => setShowBaselineCompare(false)}
+            className={`px-3 py-1.5 text-xs font-medium rounded-sm transition-colors whitespace-nowrap shrink-0 ${
+              !showBaselineCompare
+                ? 'bg-[#FBF9F5] text-[#6B0F1A] shadow-xs'
+                : 'text-[#5C534E] hover:text-[#1C1917]'
+            }`}
+          >
+            پالت نهایی
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowBaselineCompare(true)}
+            className={`px-3 py-1.5 text-xs font-medium rounded-sm transition-colors whitespace-nowrap shrink-0 ${
+              showBaselineCompare
+                ? 'bg-[#FBF9F5] text-[#6B0F1A] shadow-xs'
+                : 'text-[#5C534E] hover:text-[#1C1917]'
+            }`}
+          >
+            مقایسه با تن تیره اولیه
+          </button>
         </div>
       }
     >
       <div className="flex-1 flex flex-col gap-6 justify-between">
         <div
-          className={`grid gap-0 rounded-md overflow-hidden border border-[#E2DBD2] min-h-[210px] lg:min-h-[240px] ${
-            compareMode === 'split' ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1'
+          className={`grid gap-0 rounded-md overflow-hidden border border-[#E2DBD2] min-h-[210px] lg:min-h-[235px] ${
+            showBaselineCompare ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1'
           }`}
         >
-          {compareMode !== 'refined' && (
-            <div className="bg-[#470206] text-[#FAF6F0] p-6 sm:p-7 flex flex-col justify-between">
+          <div className="bg-[#6B0F1A] text-[#FAF6F0] p-6 sm:p-8 flex flex-col justify-between">
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <p className="text-xs text-[#F2D2D6]">رنگ اصلی برند کافه روال</p>
+                <h2 className="mt-0.5 text-xl sm:text-2xl font-bold">قرمز گیلاسی روال</h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => handleCopy('#6B0F1A')}
+                className="inline-flex items-center gap-1.5 font-mono text-xs text-[#FAF6F0] hover:bg-[#FAF6F0]/10 px-2.5 py-1 border border-[#FAF6F0]/35 rounded-sm transition-colors whitespace-nowrap shrink-0"
+              >
+                {copiedHex === '#6B0F1A' ? (
+                  <>
+                    <Check className="w-3 h-3" aria-hidden="true" />
+                    <span>کپی شد</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3 h-3" aria-hidden="true" />
+                    <span className="ltr-code">#6B0F1A</span>
+                  </>
+                )}
+              </button>
+            </div>
+
+            <div className="my-4 h-24 sm:h-28 flex items-center justify-center gap-10">
+              <MaskedLogo
+                src={LOGO_OPTIONS['option-a'].src}
+                alt="اتود الف روی قرمز گیلاسی"
+                color="#FFFFFF"
+                className="max-h-full max-w-[180px] object-contain"
+              />
+              {!showBaselineCompare && (
+                <MaskedLogo
+                  src={LOGO_OPTIONS['option-b'].src}
+                  alt="اتود ب روی قرمز گیلاسی"
+                  color="#FFFFFF"
+                  className="max-h-full max-w-[180px] object-contain hidden sm:block"
+                />
+              )}
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#F2D2D6]">
+              <span className="ltr-code font-mono">RGB 107, 15, 26</span>
+              <span>کنتراست ۱۱.۴ به ۱ با کرم · استاندارد AAA</span>
+            </div>
+          </div>
+
+          {showBaselineCompare && (
+            <div className="bg-[#470206] text-[#FAF6F0] p-6 sm:p-8 flex flex-col justify-between border-t sm:border-t-0 sm:border-r border-[#FAF6F0]/12">
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="text-xs text-[#D9B9BC]">Previous Baseline</p>
-                  <h2 className="mt-0.5 font-display text-xl font-semibold">Original Maroon</h2>
+                  <p className="text-xs text-[#D9B9BC]">تن تیره‌تر اولیه (مرجع مقایسه)</p>
+                  <h2 className="mt-0.5 text-xl sm:text-2xl font-bold">آلبالویی تیره</h2>
                 </div>
                 <button
                   type="button"
@@ -76,12 +118,12 @@ export function PaletteEvolutionSlide() {
                   {copiedHex === '#470206' ? (
                     <>
                       <Check className="w-3 h-3" aria-hidden="true" />
-                      <span>Copied</span>
+                      <span>کپی شد</span>
                     </>
                   ) : (
                     <>
                       <Copy className="w-3 h-3" aria-hidden="true" />
-                      <span>#470206</span>
+                      <span className="ltr-code">#470206</span>
                     </>
                   )}
                 </button>
@@ -90,57 +132,15 @@ export function PaletteEvolutionSlide() {
               <div className="my-4 h-24 sm:h-28 flex items-center justify-center">
                 <MaskedLogo
                   src={LOGO_OPTIONS['option-a'].src}
-                  alt="Option A on original maroon background"
+                  alt="اتود الف روی آلبالویی تیره"
                   color="#FFFFFF"
-                  className="max-h-full max-w-full object-contain"
+                  className="max-h-full max-w-[180px] object-contain"
                 />
               </div>
 
-              <div className="flex items-center justify-between text-xs text-[#D9B9BC] font-mono tabular-nums">
-                <span>RGB 71, 2, 6</span>
-                <span>Reads darker in shade</span>
-              </div>
-            </div>
-          )}
-
-          {compareMode !== 'original' && (
-            <div className="bg-[#6B0F1A] text-[#FAF6F0] p-6 sm:p-7 flex flex-col justify-between">
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <p className="text-xs text-[#F2D2D6]">Recommended Brand Accent</p>
-                  <h2 className="mt-0.5 font-display text-xl font-semibold">Refined Cherry</h2>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => handleCopy('#6B0F1A')}
-                  className="inline-flex items-center gap-1.5 font-mono text-xs text-[#FAF6F0] hover:bg-[#FAF6F0]/10 px-2.5 py-1 border border-[#FAF6F0]/35 rounded-sm transition-colors whitespace-nowrap shrink-0"
-                >
-                  {copiedHex === '#6B0F1A' ? (
-                    <>
-                      <Check className="w-3 h-3" aria-hidden="true" />
-                      <span>Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3 h-3" aria-hidden="true" />
-                      <span>#6B0F1A</span>
-                    </>
-                  )}
-                </button>
-              </div>
-
-              <div className="my-4 h-24 sm:h-28 flex items-center justify-center">
-                <MaskedLogo
-                  src={LOGO_OPTIONS['option-a'].src}
-                  alt="Option A on refined cherry background"
-                  color="#FFFFFF"
-                  className="max-h-full max-w-full object-contain"
-                />
-              </div>
-
-              <div className="flex items-center justify-between text-xs text-[#F2D2D6] font-mono tabular-nums">
-                <span>RGB 107, 15, 26</span>
-                <span>11.4:1 contrast · AAA</span>
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#D9B9BC]">
+                <span className="ltr-code font-mono">RGB 71, 2, 6</span>
+                <span>در سایه و پارچه متمایل به مشکی</span>
               </div>
             </div>
           )}
@@ -148,7 +148,7 @@ export function PaletteEvolutionSlide() {
 
         <div>
           <p className="text-xs text-[#5C534E] mb-3">
-            Full Supporting Palette · Click any swatch to copy hex
+            مجموعه کامل رنگ‌های برند · برای کپی کد رنگ روی هر نمونه کلیک کنید
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
             {BRAND_COLORS.map((swatch) => {
@@ -158,22 +158,26 @@ export function PaletteEvolutionSlide() {
                   key={swatch.id}
                   type="button"
                   onClick={() => handleCopy(swatch.hex)}
-                  className="group text-left flex flex-col focus-visible:outline-2 focus-visible:outline-[#6B0F1A] rounded-md"
+                  className="group text-right flex flex-col focus-visible:outline-2 focus-visible:outline-[#6B0F1A] rounded-md"
                 >
                   <div
-                    className="h-14 w-full rounded-sm border border-[#E2DBD2] flex items-end justify-end p-2 transition-transform duration-150 group-hover:-translate-y-0.5"
+                    className="h-14 w-full rounded-sm border border-[#E2DBD2] flex items-end justify-start p-2 transition-transform duration-150 group-hover:-translate-y-0.5"
                     style={{ backgroundColor: swatch.hex }}
                   >
                     <span
-                      className="font-mono text-[11px] tabular-nums"
+                      className="text-[11px] font-medium"
                       style={{ color: swatch.textColor }}
                     >
-                      {isCopied ? 'Copied' : swatch.hex}
+                      {isCopied ? (
+                        'کپی شد'
+                      ) : (
+                        <span className="ltr-code font-mono">{swatch.hex}</span>
+                      )}
                     </span>
                   </div>
-                  <span className="mt-2 text-xs font-semibold text-[#1C1917]">{swatch.name}</span>
+                  <span className="mt-2 text-xs font-bold text-[#1C1917]">{swatch.name}</span>
                   <span className="text-[11px] text-[#5C534E]">{swatch.role}</span>
-                  <span className="font-mono text-[10px] tabular-nums text-[#5C534E] mt-0.5">
+                  <span className="ltr-code font-mono text-[10px] text-[#5C534E] mt-0.5 text-right">
                     RGB {swatch.rgb}
                   </span>
                 </button>

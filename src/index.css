@@ -12,20 +12,22 @@
   --color-muted: #5C534E;
   --color-cream: #FAF6F0;
 
-  --font-display: "Playfair Display", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Vazirmatn", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Vazirmatn", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
+    direction: rtl;
     background-color: var(--color-paper);
     color: var(--color-ink);
   }
 
   h1, h2, h3, .font-display {
     text-wrap: balance;
+    font-family: var(--font-display);
   }
 
   button,
@@ -37,6 +39,12 @@
     outline: 2px solid var(--color-cherry);
     outline-offset: 2px;
   }
+}
+
+.ltr-code {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
 }
 
 @keyframes slideEnter {

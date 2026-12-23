@@ -34,7 +34,7 @@ export function LightboxModal({ asset, onClose }: LightboxModalProps) {
       >
         <div className="px-5 sm:px-6 py-3.5 border-b border-[#E2DBD2] flex items-center justify-between gap-4 shrink-0">
           <div className="min-w-0">
-            <h2 className="font-display text-lg sm:text-xl font-semibold text-[#1C1917] truncate">
+            <h2 className="text-lg sm:text-xl font-bold text-[#1C1917] truncate">
               {asset.title}
             </h2>
             <p className="text-xs text-[#5C534E] truncate">
@@ -44,7 +44,7 @@ export function LightboxModal({ asset, onClose }: LightboxModalProps) {
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close preview"
+            aria-label="بستن پیش‌نمایش"
             className="p-2 text-[#5C534E] hover:text-[#1C1917] hover:bg-[#F2EDE6] rounded-md transition-colors shrink-0"
           >
             <X className="w-5 h-5" />
@@ -66,8 +66,8 @@ export function LightboxModal({ asset, onClose }: LightboxModalProps) {
           <p className="text-xs sm:text-sm text-[#5C534E] leading-relaxed max-w-3xl">
             {asset.specNote}
           </p>
-          <span className="font-mono text-xs text-[#6B0F1A] whitespace-nowrap shrink-0">
-            ESC to close
+          <span className="text-xs text-[#6B0F1A] whitespace-nowrap shrink-0">
+            برای بستن <span className="ltr-code font-mono">ESC</span> را بزنید
           </span>
         </div>
       </div>

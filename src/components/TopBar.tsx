@@ -11,8 +11,8 @@ interface TopBarProps {
 }
 
 /**
- * Strict 3-zone Top Bar Contract:
- * [Brand wordmark] — [4 concise single-line nav links] — [1 primary action]
+ * Clean 3-zone Persian RTL Top Bar Contract:
+ * [Brand title] — [4 single-line nav links] — [1 primary action]
  */
 export function TopBar({
   viewMode,
@@ -24,22 +24,22 @@ export function TopBar({
   onToggleFullscreen,
 }: TopBarProps) {
   const isOverview = viewMode === 'overview';
-  const isPalette = !isOverview && currentSlideIndex === 2;
-  const isVariations = !isOverview && currentSlideIndex === 6;
-  const isMockups = !isOverview && (currentSlideIndex === 7 || currentSlideIndex === 8);
+  const isBrand = !isOverview && (currentSlideIndex === 1 || currentSlideIndex === 2);
+  const isLogos = !isOverview && currentSlideIndex >= 3 && currentSlideIndex <= 5;
+  const isMockups = !isOverview && (currentSlideIndex === 8 || currentSlideIndex === 9);
 
   return (
     <header className="h-14 sm:h-16 px-4 sm:px-8 flex items-center justify-between gap-8 bg-[#FBF9F5] border-b border-[#E2DBD2] shrink-0">
       <button
         type="button"
         onClick={onGoHome}
-        className="font-display text-lg sm:text-xl font-semibold tracking-tight text-[#1C1917] hover:text-[#6B0F1A] transition-colors whitespace-nowrap shrink-0"
+        className="text-lg sm:text-xl font-bold tracking-tight text-[#1C1917] hover:text-[#6B0F1A] transition-colors whitespace-nowrap shrink-0"
       >
-        Reval Cafe
+        کافه روال
       </button>
 
       <nav
-        aria-label="Presentation navigation"
+        aria-label="ناوبری ارائه"
         className="hidden md:flex items-center gap-7 text-sm font-medium"
       >
         <button
@@ -51,40 +51,40 @@ export function TopBar({
               : 'border-transparent text-[#5C534E] hover:text-[#1C1917]'
           }`}
         >
-          Overview
+          مرور اسلایدها
         </button>
         <button
           type="button"
-          onClick={() => onJumpToSlide(2)}
+          onClick={() => onJumpToSlide(1)}
           className={`py-1 border-b-2 transition-colors whitespace-nowrap shrink-0 ${
-            isPalette
+            isBrand
               ? 'border-[#6B0F1A] text-[#6B0F1A]'
               : 'border-transparent text-[#5C534E] hover:text-[#1C1917]'
           }`}
         >
-          Palette
+          معرفی برند
         </button>
         <button
           type="button"
-          onClick={() => onJumpToSlide(6)}
+          onClick={() => onJumpToSlide(3)}
           className={`py-1 border-b-2 transition-colors whitespace-nowrap shrink-0 ${
-            isVariations
+            isLogos
               ? 'border-[#6B0F1A] text-[#6B0F1A]'
               : 'border-transparent text-[#5C534E] hover:text-[#1C1917]'
           }`}
         >
-          Variations
+          اتودهای لوگو
         </button>
         <button
           type="button"
-          onClick={() => onJumpToSlide(7)}
+          onClick={() => onJumpToSlide(8)}
           className={`py-1 border-b-2 transition-colors whitespace-nowrap shrink-0 ${
             isMockups
               ? 'border-[#6B0F1A] text-[#6B0F1A]'
               : 'border-transparent text-[#5C534E] hover:text-[#1C1917]'
           }`}
         >
-          Mockups
+          ماکاپ‌ها
         </button>
       </nav>
 
@@ -97,12 +97,12 @@ export function TopBar({
           {isFullscreen ? (
             <>
               <Minimize2 className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Exit</span>
+              <span>خروج</span>
             </>
           ) : (
             <>
               <Maximize2 className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Present</span>
+              <span>نمایش</span>
             </>
           )}
         </button>

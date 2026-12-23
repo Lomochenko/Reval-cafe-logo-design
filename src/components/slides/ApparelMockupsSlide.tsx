@@ -10,10 +10,10 @@ interface ApparelMockupsSlideProps {
 export function ApparelMockupsSlide({ onOpenLightbox }: ApparelMockupsSlideProps) {
   return (
     <SlideShell
-      number="09"
-      chapter="In Context"
-      title="Staff Aprons, Tote Bags & Uniforms"
-      subtitle="Embroidery and screen-printing applications across cream canvas and rich cherry (#6B0F1A) textiles. Click any photo to zoom."
+      number="۱۰"
+      chapter="اجرای محیطی"
+      title="ماکاپ پیشبند، ساک پارچه‌ای و یونیفرم"
+      subtitle="کاربردهای گلدوزی و چاپ سیلک روی کتان طبیعی و پارچه قرمز گیلاسی (#6B0F1A). برای مشاهده دقیق‌تر کلیک کنید."
     >
       <div className="flex-1 grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch min-h-0">
         {APPAREL_MOCKUPS.map((item) => (
@@ -21,7 +21,7 @@ export function ApparelMockupsSlide({ onOpenLightbox }: ApparelMockupsSlideProps
             key={item.id}
             type="button"
             onClick={() => onOpenLightbox(item)}
-            className="group rounded-md overflow-hidden border border-[#E2DBD2] bg-[#FBF9F5] text-left flex flex-col min-h-[300px] focus-visible:outline-2 focus-visible:outline-[#6B0F1A]"
+            className="group rounded-md overflow-hidden border border-[#E2DBD2] bg-[#FBF9F5] text-right flex flex-col min-h-[300px] focus-visible:outline-2 focus-visible:outline-[#6B0F1A]"
           >
             <div className="flex-1 min-h-0 relative overflow-hidden bg-[#F2EDE6]">
               <MockupImage
@@ -34,7 +34,7 @@ export function ApparelMockupsSlide({ onOpenLightbox }: ApparelMockupsSlideProps
             <div className="p-4 border-t border-[#E2DBD2] shrink-0">
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
-                  <h2 className="text-sm font-semibold text-[#1C1917] leading-snug">
+                  <h2 className="text-sm font-bold text-[#1C1917] leading-snug">
                     {item.title}
                   </h2>
                   <p className="text-xs text-[#5C534E] mt-0.5 truncate">

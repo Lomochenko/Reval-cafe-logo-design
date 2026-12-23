@@ -14,7 +14,7 @@ export function OptionShowcaseSlide({ slideNumber, option }: OptionShowcaseSlide
   return (
     <SlideShell
       number={slideNumber}
-      chapter="Logo Concepts"
+      chapter="اتودهای لوگو"
       title={`${option.code} — ${option.title}`}
       subtitle={option.tagline}
       action={
@@ -28,7 +28,7 @@ export function OptionShowcaseSlide({ slideNumber, option }: OptionShowcaseSlide
                 : 'text-[#5C534E] hover:text-[#1C1917]'
             }`}
           >
-            On Cherry
+            روی قرمز گیلاسی
           </button>
           <button
             type="button"
@@ -39,7 +39,7 @@ export function OptionShowcaseSlide({ slideNumber, option }: OptionShowcaseSlide
                 : 'text-[#5C534E] hover:text-[#1C1917]'
             }`}
           >
-            On Paper
+            روی کاغذ روشن
           </button>
         </div>
       }
@@ -55,7 +55,7 @@ export function OptionShowcaseSlide({ slideNumber, option }: OptionShowcaseSlide
           <div className="w-full max-w-[380px] aspect-[4/3] flex items-center justify-center">
             <MaskedLogo
               src={option.src}
-              alt={`${option.code}: ${option.title} logo`}
+              alt={`${option.code}: ${option.title}`}
               color={surface === 'cherry' ? '#FFFFFF' : '#6B0F1A'}
               className="max-h-full max-w-full object-contain"
             />
@@ -63,30 +63,28 @@ export function OptionShowcaseSlide({ slideNumber, option }: OptionShowcaseSlide
         </div>
 
         <div className="lg:col-span-5 flex flex-col justify-between gap-6">
-          <div className="space-y-6">
+          <div className="space-y-5">
             <div>
-              <p className="text-xs text-[#6B0F1A] font-medium mb-1.5">{option.visualFocus}</p>
-              <p className="text-sm sm:text-[15px] leading-relaxed text-[#5C534E]">
+              <p className="text-xs text-[#6B0F1A] font-semibold mb-1.5">{option.visualFocus}</p>
+              <p className="text-sm sm:text-[15px] leading-[1.85] text-[#5C534E]">
                 {option.description}
               </p>
             </div>
 
             <div className="pt-5 border-t border-[#E2DBD2]">
-              <h2 className="text-xs font-semibold text-[#1C1917] tracking-wide mb-3">
-                Key Visual Strengths
+              <h2 className="text-xs font-bold text-[#1C1917] mb-3">
+                نقاط قوت کلیدی
               </h2>
-              <ul className="space-y-2.5 text-sm text-[#5C534E]">
+              <ul className="space-y-2.5 text-sm text-[#5C534E] leading-[1.75]">
                 {option.traits.map((trait) => (
-                  <li key={trait} className="leading-relaxed">
-                    {trait}
-                  </li>
+                  <li key={trait}>{trait}</li>
                 ))}
               </ul>
             </div>
 
             <div className="pt-5 border-t border-[#E2DBD2]">
-              <h2 className="text-xs font-semibold text-[#1C1917] tracking-wide mb-2">
-                Strongest Applications
+              <h2 className="text-xs font-bold text-[#1C1917] mb-2">
+                بهترین کاربردها
               </h2>
               <p className="text-sm text-[#5C534E] leading-relaxed">
                 {option.bestFor.join(' · ')}
@@ -95,9 +93,17 @@ export function OptionShowcaseSlide({ slideNumber, option }: OptionShowcaseSlide
           </div>
 
           <div className="pt-4 border-t border-[#E2DBD2] flex items-center justify-between text-xs text-[#5C534E]">
-            <span>Background</span>
-            <span className="font-mono tabular-nums text-[#1C1917]">
-              {surface === 'cherry' ? '#6B0F1A / White Ink' : '#FBF9F5 / Cherry Ink'}
+            <span>ترکیب نمایش فعلی</span>
+            <span className="text-[#1C1917] font-medium">
+              {surface === 'cherry' ? (
+                <>
+                  پس‌زمینه <span className="ltr-code font-mono">#6B0F1A</span> با لوگوی سفید
+                </>
+              ) : (
+                <>
+                  پس‌زمینه <span className="ltr-code font-mono">#FBF9F5</span> با لوگوی گیلاسی
+                </>
+              )}
             </span>
           </div>
         </div>

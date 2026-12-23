@@ -5,10 +5,10 @@ import { SlideShell } from '../SlideShell';
 export function ComparisonSlide() {
   return (
     <SlideShell
-      number="06"
-      chapter="Evaluation"
-      title="Head-to-Head Comparison"
-      subtitle="Both mascot options presented at equal visual weight to support an objective team discussion."
+      number="۰۶"
+      chapter="ارزیابی برابر"
+      title="مقایسه دو اتود لوگو"
+      subtitle="قرارگیری هر دو اتود در مقیاس و رنگ کاملاً یکسان برای تصمیم‌گیری شفاف و بی‌طرفانه اعضای تیم."
     >
       <div className="flex-1 flex flex-col gap-6 justify-between">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -36,24 +36,24 @@ export function ComparisonSlide() {
         </div>
 
         <div className="border-t border-[#E2DBD2] overflow-x-auto">
-          <table className="w-full text-left border-collapse min-w-[540px]">
+          <table className="w-full text-right border-collapse min-w-[560px]">
             <thead>
               <tr className="border-b border-[#E2DBD2] text-xs text-[#5C534E]">
-                <th className="py-2.5 pr-4 font-medium w-[26%]">Criteria</th>
-                <th className="py-2.5 px-4 font-semibold text-[#1C1917] w-[37%]">
-                  Option A · Scarfed Woman
+                <th className="py-2.5 pl-4 font-medium w-[24%]">معیار بررسی</th>
+                <th className="py-2.5 px-4 font-bold text-[#1C1917] w-[38%]">
+                  اتود الف · بانوی جوان با روسری
                 </th>
-                <th className="py-2.5 pl-4 font-semibold text-[#1C1917] w-[37%]">
-                  Option B · Retro Grandma
+                <th className="py-2.5 pr-4 font-bold text-[#1C1917] w-[38%]">
+                  اتود ب · مادربزرگ رترو
                 </th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#E2DBD2] text-sm">
               {COMPARISON_ROWS.map((row) => (
                 <tr key={row.dimension}>
-                  <td className="py-2.5 pr-4 font-medium text-[#1C1917]">{row.dimension}</td>
+                  <td className="py-2.5 pl-4 font-semibold text-[#1C1917]">{row.dimension}</td>
                   <td className="py-2.5 px-4 text-[#5C534E]">{row.optionA}</td>
-                  <td className="py-2.5 pl-4 text-[#5C534E]">{row.optionB}</td>
+                  <td className="py-2.5 pr-4 text-[#5C534E]">{row.optionB}</td>
                 </tr>
               ))}
             </tbody>

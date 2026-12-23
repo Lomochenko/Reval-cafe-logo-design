@@ -10,10 +10,6 @@ interface SlideShellProps {
   tone?: 'paper' | 'cherry';
 }
 
-/**
- * Shared editorial layout frame enforcing consistent spacing, hairline structure,
- * unboxed metadata separators, and calm visual cadence across slides.
- */
 export function SlideShell({
   number,
   chapter,
@@ -38,16 +34,16 @@ export function SlideShell({
       >
         <div className="min-w-0">
           <div
-            className={`flex items-center gap-2 text-xs tracking-wide mb-1.5 ${
+            className={`flex items-center gap-2 text-xs mb-1.5 ${
               isCherry ? 'text-[#E6CDD0]' : 'text-[#5C534E]'
             }`}
           >
-            <span className="font-mono tabular-nums">{number}</span>
+            <span className="tabular-nums font-medium">{number}</span>
             <span aria-hidden="true">·</span>
             <span>{chapter}</span>
           </div>
           <h1
-            className={`font-display text-2xl sm:text-3xl lg:text-[2.15rem] font-semibold leading-tight tracking-tight ${
+            className={`text-2xl sm:text-3xl lg:text-[2rem] font-bold leading-snug tracking-tight ${
               isCherry ? 'text-[#FAF6F0]' : 'text-[#1C1917]'
             }`}
           >

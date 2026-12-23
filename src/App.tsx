@@ -9,11 +9,13 @@ import { LightboxModal } from './components/LightboxModal';
 import { OverviewGrid } from './components/OverviewGrid';
 import { TopBar } from './components/TopBar';
 import { ApparelMockupsSlide } from './components/slides/ApparelMockupsSlide';
+import { BrandIntroSlide } from './components/slides/BrandIntroSlide';
+import { ClosingSlide } from './components/slides/ClosingSlide';
 import { ComparisonSlide } from './components/slides/ComparisonSlide';
 import { CoverSlide } from './components/slides/CoverSlide';
-import { ExecutiveContextSlide } from './components/slides/ExecutiveContextSlide';
-import { GuidelinesNextStepsSlide } from './components/slides/GuidelinesNextStepsSlide';
+import { GuidelinesSlide } from './components/slides/GuidelinesSlide';
 import { LockupVariationsSlide } from './components/slides/LockupVariationsSlide';
+import { LogoConceptSlide } from './components/slides/LogoConceptSlide';
 import { OptionShowcaseSlide } from './components/slides/OptionShowcaseSlide';
 import { PaletteEvolutionSlide } from './components/slides/PaletteEvolutionSlide';
 import { StorefrontMockupsSlide } from './components/slides/StorefrontMockupsSlide';
@@ -108,7 +110,7 @@ export default function App() {
 
       if (lightboxAsset) return;
 
-      if (event.key === 'g' || event.key === 'G') {
+      if (event.key === 'g' || event.key === 'G' || event.key === 'ل') {
         event.preventDefault();
         toggleOverview();
         return;
@@ -116,10 +118,11 @@ export default function App() {
 
       if (viewMode === 'overview') return;
 
-      if (event.key === 'ArrowRight' || event.key === 'PageDown') {
+      // In RTL reading flow, ArrowLeft moves forward and ArrowRight moves backward.
+      if (event.key === 'ArrowLeft' || event.key === 'PageDown') {
         event.preventDefault();
         handleNext();
-      } else if (event.key === 'ArrowLeft' || event.key === 'PageUp') {
+      } else if (event.key === 'ArrowRight' || event.key === 'PageUp') {
         event.preventDefault();
         handlePrev();
       } else if (event.key === ' ' && target?.tagName !== 'BUTTON') {
@@ -142,16 +145,18 @@ export default function App() {
             onOpenOverview={() => setViewMode('overview')}
           />
         );
-      case 'context':
-        return <ExecutiveContextSlide />;
-      case 'palette':
-        return <PaletteEvolutionSlide />;
+      case 'brand-intro':
+        return <BrandIntroSlide />;
+      case 'logo-concept':
+        return <LogoConceptSlide />;
       case 'option-a':
-        return <OptionShowcaseSlide slideNumber="04" option={LOGO_OPTIONS['option-a']} />;
+        return <OptionShowcaseSlide slideNumber="۰۴" option={LOGO_OPTIONS['option-a']} />;
       case 'option-b':
-        return <OptionShowcaseSlide slideNumber="05" option={LOGO_OPTIONS['option-b']} />;
+        return <OptionShowcaseSlide slideNumber="۰۵" option={LOGO_OPTIONS['option-b']} />;
       case 'comparison':
         return <ComparisonSlide />;
+      case 'palette':
+        return <PaletteEvolutionSlide />;
       case 'variations':
         return <LockupVariationsSlide />;
       case 'storefronts':
@@ -159,8 +164,10 @@ export default function App() {
       case 'apparel':
         return <ApparelMockupsSlide onOpenLightbox={setLightboxAsset} />;
       case 'guidelines':
+        return <GuidelinesSlide />;
+      case 'closing':
         return (
-          <GuidelinesNextStepsSlide
+          <ClosingSlide
             linkCopied={linkCopied}
             onCopyLink={handleCopyLink}
             onOpenOverview={() => setViewMode('overview')}
@@ -172,7 +179,7 @@ export default function App() {
   };
 
   return (
-    <div className="h-screen w-screen flex flex-col overflow-hidden bg-[#F2EDE6] text-[#1C1917]">
+    <div dir="rtl" className="h-screen w-screen flex flex-col overflow-hidden bg-[#F2EDE6] text-[#1C1917]">
       <TopBar
         viewMode={viewMode}
         currentSlideIndex={currentSlideIndex}
