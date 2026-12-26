@@ -75,59 +75,59 @@ export function FinalLogoSlide() {
         </div>
       }
     >
-      <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch min-h-0">
-        <div className="lg:col-span-7 flex flex-col gap-3 min-h-0">
+      <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch lg:min-h-0">
+        <div className="lg:col-span-7 flex flex-col gap-3 lg:min-h-0">
           {viewMode === 'final' ? (
             <div
-              className={`flex-1 rounded-md border flex flex-col items-center justify-center p-10 sm:p-14 transition-colors duration-200 min-h-[260px] ${bgClass}`}
+              className={`flex-1 rounded-md border flex items-center justify-center p-6 sm:p-10 transition-colors duration-200 overflow-hidden h-[240px] sm:h-[280px] lg:h-auto lg:min-h-0 ${bgClass}`}
             >
-              <div className="w-full max-w-[380px] aspect-[4/3] flex items-center justify-center">
+              <div className="w-full h-full max-w-[400px] max-h-[300px] flex items-center justify-center overflow-hidden">
                 <MaskedLogo
                   src={FINAL_LOGO.src}
                   alt="نشان نهایی کافه روال با لبخند طبیعی و آرام"
                   color={inkColor}
                   onDarkFallback={surface !== 'paper'}
-                  className="max-h-full max-w-full object-contain"
+                  className="w-full h-full object-contain"
                 />
               </div>
             </div>
           ) : (
-            <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-4 min-h-[260px]">
+            <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-4 lg:min-h-0">
               <div
-                className={`rounded-md border p-6 flex flex-col items-center justify-between text-center transition-colors duration-200 ${bgClass}`}
+                className={`rounded-md border p-4 sm:p-5 flex flex-col items-center gap-3 text-center transition-colors duration-200 overflow-hidden h-[240px] sm:h-[260px] lg:h-auto lg:min-h-0 ${bgClass}`}
               >
-                <span className="text-xs opacity-75">قبل · نسخه اولیه</span>
-                <div className="w-full max-w-[230px] aspect-[4/3] my-4 flex items-center justify-center">
+                <span className="text-xs opacity-75 shrink-0">قبل · نسخه اولیه</span>
+                <div className="flex-1 w-full min-h-0 flex items-center justify-center overflow-hidden">
                   <MaskedLogo
                     src={FINAL_LOGO.previousSrc}
                     alt="نسخه اولیه بدون اصلاح لب"
                     color={inkColor}
                     onDarkFallback={surface !== 'paper'}
-                    className="max-h-full max-w-full object-contain"
+                    className="w-full h-full max-w-[240px] max-h-[200px] object-contain"
                   />
                 </div>
-                <span className="text-[11px] opacity-70">خط لب رو به پایین</span>
+                <span className="text-[11px] opacity-70 shrink-0">خط لب رو به پایین</span>
               </div>
 
               <div
-                className={`rounded-md border p-6 flex flex-col items-center justify-between text-center transition-colors duration-200 ${bgClass}`}
+                className={`rounded-md border p-4 sm:p-5 flex flex-col items-center gap-3 text-center transition-colors duration-200 overflow-hidden h-[240px] sm:h-[260px] lg:h-auto lg:min-h-0 ${bgClass}`}
               >
-                <span className="text-xs font-semibold">بعد · نسخه نهایی مصوب</span>
-                <div className="w-full max-w-[230px] aspect-[4/3] my-4 flex items-center justify-center">
+                <span className="text-xs font-semibold shrink-0">بعد · نسخه نهایی مصوب</span>
+                <div className="flex-1 w-full min-h-0 flex items-center justify-center overflow-hidden">
                   <MaskedLogo
                     src={FINAL_LOGO.src}
                     alt="نسخه نهایی با لبخند طبیعی و آرام"
                     color={inkColor}
                     onDarkFallback={surface !== 'paper'}
-                    className="max-h-full max-w-full object-contain"
+                    className="w-full h-full max-w-[240px] max-h-[200px] object-contain"
                   />
                 </div>
-                <span className="text-[11px] opacity-90">لبخند طبیعی و آرام «روال»</span>
+                <span className="text-[11px] opacity-90 shrink-0">لبخند طبیعی و آرام «روال»</span>
               </div>
             </div>
           )}
 
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-1 shrink-0">
             <div className="inline-flex items-center gap-1 p-1 bg-[#F2EDE6] border border-[#E2DBD2] rounded-md">
               {(
                 [

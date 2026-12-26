@@ -22,7 +22,7 @@ export interface BrandLogoInfo {
 }
 
 export interface SurfacePreset {
-  id: 'cherry' | 'paper' | 'charcoal' | 'original';
+  id: 'cherry' | 'charcoal' | 'original';
   label: string;
   subtitle: string;
   bgHex: string;
@@ -201,19 +201,6 @@ export const SURFACE_PRESETS: SurfacePreset[] = [
     downloadFilename: 'reval-logo-white-transparent.png',
   },
   {
-    id: 'paper',
-    label: 'کاغذ استخوانی',
-    subtitle: 'نسخه روشن',
-    bgHex: '#FBF9F5',
-    logoHex: '#6B0F1A',
-    textHex: '#1C1917',
-    mutedHex: '#5C534E',
-    borderHex: '#E2DBD2',
-    usageNote: 'ساک‌های پارچه‌ای نچرال، پیشبند کرم، منوهای چاپی و سربرگ‌های رسمی.',
-    downloadLabel: 'دانلود PNG گیلاسی (شفاف)',
-    downloadFilename: 'reval-logo-cherry-transparent.png',
-  },
-  {
     id: 'charcoal',
     label: 'زغالی اسپرسو',
     subtitle: 'نسخه تک‌رنگ',
@@ -350,7 +337,7 @@ export const SLIDES: SlideDefinition[] = [
     number: '۰۶',
     title: 'تنوع اجرا و دانلود لوگو',
     chapter: 'بسته برند',
-    summary: 'دریافت مستقیم فایل PNG سفید، گیلاسی، زغالی و آواتار ۱۰۸۰.',
+    summary: 'دریافت مستقیم فایل PNG سفید، زغالی و آواتار ۱۰۸۰.',
   },
   {
     id: 'storefronts',
