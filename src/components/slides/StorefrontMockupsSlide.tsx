@@ -15,7 +15,7 @@ export function StorefrontMockupsSlide({ onOpenLightbox }: StorefrontMockupsSlid
       number="۰۷"
       chapter="اجرای محیطی"
       title="ماکاپ تابلو سردر و شیشه مغازه"
-      subtitle="اجرای هماهنگ نشان نهایی با لبخند آرام «روال» روی نمای قرمز گیلاسی (#6B0F1A)، تابلو پرچمی و شیشه ورودی. برای بزرگ‌نمایی کلیک کنید."
+      subtitle="اجرای هماهنگ نشان نهایی با لبخند طبیعی و آرام «روال» روی نمای قرمز گیلاسی (#6B0F1A)، تابلو پرچمی و شیشه ورودی. برای بزرگ‌نمایی کلیک کنید."
     >
       <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch min-h-0">
         <button

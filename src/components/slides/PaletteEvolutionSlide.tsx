@@ -1,12 +1,14 @@
 import { useState } from 'react';
-import { Check, Copy } from 'lucide-react';
+import { Check, Copy, Download } from 'lucide-react';
 import { BRAND_COLORS, FINAL_LOGO } from '../../data/brand';
+import { downloadColorPaletteSheet } from '../../utils/assetExport';
 import { MaskedLogo } from '../MaskedLogo';
 import { SlideShell } from '../SlideShell';
 
 export function PaletteEvolutionSlide() {
   const [showBaselineCompare, setShowBaselineCompare] = useState(false);
   const [copiedHex, setCopiedHex] = useState<string | null>(null);
+  const [sheetDownloaded, setSheetDownloaded] = useState(false);
 
   const handleCopy = (hex: string) => {
     if (navigator.clipboard?.writeText) {
@@ -16,6 +18,12 @@ export function PaletteEvolutionSlide() {
     window.setTimeout(() => setCopiedHex((prev) => (prev === hex ? null : prev)), 1800);
   };
 
+  const handleDownloadSheet = () => {
+    downloadColorPaletteSheet();
+    setSheetDownloaded(true);
+    window.setTimeout(() => setSheetDownloaded(false), 1800);
+  };
+
   return (
     <SlideShell
       number="۰۵"
@@ -23,28 +31,48 @@ export function PaletteEvolutionSlide() {
       title="سیستم رنگی برند"
       subtitle="قرمز گیلاسی (#6B0F1A) رنگ اصلی و امضای کافه روال است؛ در کنار بسترهای خنثی گرم برای خوانایی و وقار در تمام نقاط تماس."
       action={
-        <div className="inline-flex items-center p-1 bg-[#F2EDE6] border border-[#E2DBD2] rounded-md">
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="inline-flex items-center p-1 bg-[#F2EDE6] border border-[#E2DBD2] rounded-md">
+            <button
+              type="button"
+              onClick={() => setShowBaselineCompare(false)}
+              className={`px-3 py-1.5 text-xs font-medium rounded-sm transition-colors whitespace-nowrap shrink-0 ${
+                !showBaselineCompare
+                  ? 'bg-[#FBF9F5] text-[#6B0F1A] shadow-xs'
+                  : 'text-[#5C534E] hover:text-[#1C1917]'
+              }`}
+            >
+              پالت نهایی
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowBaselineCompare(true)}
+              className={`px-3 py-1.5 text-xs font-medium rounded-sm transition-colors whitespace-nowrap shrink-0 ${
+                showBaselineCompare
+                  ? 'bg-[#FBF9F5] text-[#6B0F1A] shadow-xs'
+                  : 'text-[#5C534E] hover:text-[#1C1917]'
+              }`}
+            >
+              مقایسه با مرجع
+            </button>
+          </div>
+
           <button
             type="button"
-            onClick={() => setShowBaselineCompare(false)}
-            className={`px-3 py-1.5 text-xs font-medium rounded-sm transition-colors whitespace-nowrap shrink-0 ${
-              !showBaselineCompare
-                ? 'bg-[#FBF9F5] text-[#6B0F1A] shadow-xs'
-                : 'text-[#5C534E] hover:text-[#1C1917]'
-            }`}
+            onClick={handleDownloadSheet}
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-[#1C1917] border border-[#E2DBD2] hover:bg-[#F2EDE6] rounded-md transition-colors whitespace-nowrap shrink-0"
           >
-            پالت نهایی
-          </button>
-          <button
-            type="button"
-            onClick={() => setShowBaselineCompare(true)}
-            className={`px-3 py-1.5 text-xs font-medium rounded-sm transition-colors whitespace-nowrap shrink-0 ${
-              showBaselineCompare
-                ? 'bg-[#FBF9F5] text-[#6B0F1A] shadow-xs'
-                : 'text-[#5C534E] hover:text-[#1C1917]'
-            }`}
-          >
-            مقایسه با تن تیره اولیه
+            {sheetDownloaded ? (
+              <>
+                <Check className="w-3.5 h-3.5 text-[#6B0F1A]" aria-hidden="true" />
+                <span className="text-[#6B0F1A]">برگه دانلود شد</span>
+              </>
+            ) : (
+              <>
+                <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>دانلود کد رنگ‌ها</span>
+              </>
+            )}
           </button>
         </div>
       }

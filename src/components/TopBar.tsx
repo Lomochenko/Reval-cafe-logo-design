@@ -26,7 +26,7 @@ export function TopBar({
   const isOverview = viewMode === 'overview';
   const isBrand = !isOverview && (currentSlideIndex === 1 || currentSlideIndex === 2);
   const isLogo = !isOverview && (currentSlideIndex === 3 || currentSlideIndex === 5);
-  const isMockups = !isOverview && (currentSlideIndex === 6 || currentSlideIndex === 7);
+  const isMockups = !isOverview && currentSlideIndex >= 6 && currentSlideIndex <= 8;
 
   return (
     <header className="h-14 sm:h-16 px-4 sm:px-8 flex items-center justify-between gap-8 bg-[#FBF9F5] border-b border-[#E2DBD2] shrink-0">

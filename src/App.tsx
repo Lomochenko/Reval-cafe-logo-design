@@ -11,6 +11,7 @@ import { TopBar } from './components/TopBar';
 import { ApparelMockupsSlide } from './components/slides/ApparelMockupsSlide';
 import { BrandIntroSlide } from './components/slides/BrandIntroSlide';
 import { CoverSlide } from './components/slides/CoverSlide';
+import { CupMockupSlide } from './components/slides/CupMockupSlide';
 import { FinalLogoSlide } from './components/slides/FinalLogoSlide';
 import { GuidelinesSlide } from './components/slides/GuidelinesSlide';
 import { LockupVariationsSlide } from './components/slides/LockupVariationsSlide';
@@ -155,6 +156,8 @@ export default function App() {
         return <LockupVariationsSlide />;
       case 'storefronts':
         return <StorefrontMockupsSlide onOpenLightbox={setLightboxAsset} />;
+      case 'cup-packaging':
+        return <CupMockupSlide onOpenLightbox={setLightboxAsset} />;
       case 'apparel':
         return <ApparelMockupsSlide onOpenLightbox={setLightboxAsset} />;
       case 'guidelines':

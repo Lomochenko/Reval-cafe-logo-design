@@ -8,7 +8,7 @@ interface MaskedLogoProps {
   onDarkFallback?: boolean;
 }
 
-interface ParsedMask {
+export interface ParsedMask {
   width: number;
   height: number;
   alpha: Uint8ClampedArray;
@@ -17,7 +17,7 @@ interface ParsedMask {
 const maskPromiseCache = new Map<string, Promise<ParsedMask>>();
 const tintedUrlCache = new Map<string, string>();
 
-function hexToRgb(hex: string): [number, number, number] {
+export function hexToRgb(hex: string): [number, number, number] {
   const clean = hex.replace('#', '');
   const full =
     clean.length === 3
@@ -30,7 +30,7 @@ function hexToRgb(hex: string): [number, number, number] {
   return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
 }
 
-function loadParsedMask(src: string): Promise<ParsedMask> {
+export function loadParsedMask(src: string): Promise<ParsedMask> {
   const existing = maskPromiseCache.get(src);
   if (existing) return existing;
 
@@ -53,7 +53,7 @@ function loadParsedMask(src: string): Promise<ParsedMask> {
         const imageData = ctx.getImageData(0, 0, w, h);
         const data = imageData.data;
 
-        // Sample corner pixel to establish background maroon floor accurately.
+        // Sample corner pixel to establish background maroon/cherry floor accurately.
         const bgR = data[0];
         const bgG = data[1];
         const bgB = data[2];
@@ -72,13 +72,12 @@ function loadParsedMask(src: string): Promise<ParsedMask> {
             const g = data[p + 1];
             const b = data[p + 2];
 
-            // Compute normalized ramp from exact corner maroon -> pure white.
             const tR = (r - bgR) / Math.max(1, 255 - bgR);
             const tG = (g - bgG) / Math.max(1, 255 - bgG);
             const tB = (b - bgB) / Math.max(1, 255 - bgB);
             const t = Math.max(0, Math.min(1, tR * 0.25 + tG * 0.4 + tB * 0.35));
 
-            // Light noise gate to keep the background crisp & JPEG edges spotless.
+            // Keep background spotless and JPEG edges razor crisp.
             const alphaVal = t < 0.12 ? 0 : t > 0.88 ? 255 : Math.round(((t - 0.12) / 0.76) * 255);
             rawAlpha[idx] = alphaVal;
 
@@ -96,7 +95,6 @@ function loadParsedMask(src: string): Promise<ParsedMask> {
           return;
         }
 
-        // Add subtle balanced padding around cropped logo bounds.
         const pad = 16;
         const cropX = Math.max(0, minX - pad);
         const cropY = Math.max(0, minY - pad);
@@ -122,13 +120,13 @@ function loadParsedMask(src: string): Promise<ParsedMask> {
   return promise;
 }
 
-function renderTintedDataUrl(mask: ParsedMask, hexColor: string): string {
+export function renderMaskToCanvas(mask: ParsedMask, hexColor: string): HTMLCanvasElement {
   const [r, g, b] = hexToRgb(hexColor);
   const canvas = document.createElement('canvas');
   canvas.width = mask.width;
   canvas.height = mask.height;
   const ctx = canvas.getContext('2d');
-  if (!ctx) return '';
+  if (!ctx) return canvas;
 
   const imgData = ctx.createImageData(mask.width, mask.height);
   const out = imgData.data;
@@ -141,12 +139,12 @@ function renderTintedDataUrl(mask: ParsedMask, hexColor: string): string {
     out[p + 3] = alpha[i];
   }
   ctx.putImageData(imgData, 0, 0);
-  return canvas.toDataURL('image/png');
+  return canvas;
 }
 
 /**
- * Extracts a crisp, cropped monochrome alpha mask directly from the original
- * attached PNG logo so it renders accurately on any surface without box edges.
+ * Extracts a crisp, cropped monochrome alpha mask directly from the master logo
+ * so it renders seamlessly on any surface and exports cleanly to transparent PNG.
  */
 export function MaskedLogo({
   src,
@@ -171,7 +169,7 @@ export function MaskedLogo({
     loadParsedMask(src)
       .then((mask) => {
         if (!active) return;
-        const rendered = renderTintedDataUrl(mask, color);
+        const rendered = renderMaskToCanvas(mask, color).toDataURL('image/png');
         if (rendered) {
           tintedUrlCache.set(cacheKey, rendered);
           setDataUrl(rendered);

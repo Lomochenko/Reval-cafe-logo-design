@@ -1,5 +1,7 @@
 import { useState } from 'react';
+import { Check, Download } from 'lucide-react';
 import { FINAL_LOGO } from '../../data/brand';
+import { downloadLogoPng } from '../../utils/assetExport';
 import { MaskedLogo } from '../MaskedLogo';
 import { SlideShell } from '../SlideShell';
 
@@ -9,6 +11,7 @@ type SurfaceMode = 'cherry' | 'paper' | 'charcoal';
 export function FinalLogoSlide() {
   const [viewMode, setViewMode] = useState<ViewMode>('final');
   const [surface, setSurface] = useState<SurfaceMode>('cherry');
+  const [downloaded, setDownloaded] = useState<boolean>(false);
 
   const bgClass =
     surface === 'cherry'
@@ -18,6 +21,26 @@ export function FinalLogoSlide() {
         : 'bg-[#1C1917] border-[#1C1917] text-[#FAF6F0]';
 
   const inkColor = surface === 'paper' ? '#6B0F1A' : '#FFFFFF';
+  const currentFilename =
+    surface === 'cherry'
+      ? 'reval-logo-white-transparent.png'
+      : surface === 'paper'
+        ? 'reval-logo-cherry-transparent.png'
+        : 'reval-logo-charcoal-transparent.png';
+
+  const handleDownloadCurrent = async () => {
+    try {
+      await downloadLogoPng({
+        src: FINAL_LOGO.src,
+        color: surface === 'charcoal' ? '#1C1917' : inkColor,
+        filename: currentFilename,
+      });
+      setDownloaded(true);
+      window.setTimeout(() => setDownloaded(false), 1800);
+    } catch {
+      setDownloaded(false);
+    }
+  };
 
   return (
     <SlideShell
@@ -47,7 +70,7 @@ export function FinalLogoSlide() {
                 : 'text-[#5C534E] hover:text-[#1C1917]'
             }`}
           >
-            مقایسه اصلاح لبخند
+            مقایسه قبل و بعد
           </button>
         </div>
       }
@@ -61,7 +84,7 @@ export function FinalLogoSlide() {
               <div className="w-full max-w-[380px] aspect-[4/3] flex items-center justify-center">
                 <MaskedLogo
                   src={FINAL_LOGO.src}
-                  alt="نشان نهایی کافه روال با لبخند ملایم"
+                  alt="نشان نهایی کافه روال با لبخند طبیعی و آرام"
                   color={inkColor}
                   onDarkFallback={surface !== 'paper'}
                   className="max-h-full max-w-full object-contain"
@@ -73,11 +96,11 @@ export function FinalLogoSlide() {
               <div
                 className={`rounded-md border p-6 flex flex-col items-center justify-between text-center transition-colors duration-200 ${bgClass}`}
               >
-                <span className="text-xs opacity-75">قبل · حالت اولیه</span>
+                <span className="text-xs opacity-75">قبل · نسخه اولیه</span>
                 <div className="w-full max-w-[230px] aspect-[4/3] my-4 flex items-center justify-center">
                   <MaskedLogo
                     src={FINAL_LOGO.previousSrc}
-                    alt="نسخه اولیه بدون لبخند"
+                    alt="نسخه اولیه بدون اصلاح لب"
                     color={inkColor}
                     onDarkFallback={surface !== 'paper'}
                     className="max-h-full max-w-full object-contain"
@@ -93,13 +116,13 @@ export function FinalLogoSlide() {
                 <div className="w-full max-w-[230px] aspect-[4/3] my-4 flex items-center justify-center">
                   <MaskedLogo
                     src={FINAL_LOGO.src}
-                    alt="نسخه نهایی با لبخند ملایم"
+                    alt="نسخه نهایی با لبخند طبیعی و آرام"
                     color={inkColor}
                     onDarkFallback={surface !== 'paper'}
                     className="max-h-full max-w-full object-contain"
                   />
                 </div>
-                <span className="text-[11px] opacity-90">لبخند آرام و ریلکس «روال»</span>
+                <span className="text-[11px] opacity-90">لبخند طبیعی و آرام «روال»</span>
               </div>
             </div>
           )}
@@ -127,21 +150,24 @@ export function FinalLogoSlide() {
                 </button>
               ))}
             </div>
-            <span className="text-xs text-[#5C534E]">
-              {surface === 'cherry' ? (
+
+            <button
+              type="button"
+              onClick={handleDownloadCurrent}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium text-[#1C1917] border border-[#E2DBD2] hover:bg-[#F2EDE6] rounded-md transition-colors whitespace-nowrap shrink-0"
+            >
+              {downloaded ? (
                 <>
-                  <span className="ltr-code font-mono">#6B0F1A</span> · سفید
-                </>
-              ) : surface === 'paper' ? (
-                <>
-                  <span className="ltr-code font-mono">#FBF9F5</span> · گیلاسی
+                  <Check className="w-3.5 h-3.5 text-[#6B0F1A]" aria-hidden="true" />
+                  <span className="text-[#6B0F1A]">فایل PNG دانلود شد</span>
                 </>
               ) : (
                 <>
-                  <span className="ltr-code font-mono">#1C1917</span> · سفید
+                  <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>دانلود PNG شفاف</span>
                 </>
               )}
-            </span>
+            </button>
           </div>
         </div>
 
@@ -179,7 +205,7 @@ export function FinalLogoSlide() {
 
           <div className="pt-4 border-t border-[#E2DBD2] flex items-center justify-between text-xs text-[#5C534E]">
             <span>وضعیت نشان تجاری</span>
-            <span className="text-[#6B0F1A] font-semibold">انتخاب نهایی مشتری</span>
+            <span className="text-[#6B0F1A] font-semibold">نشان رسمی نهایی</span>
           </div>
         </div>
       </div>

@@ -1,6 +1,7 @@
 import { X } from 'lucide-react';
 import {
   APPAREL_MOCKUPS,
+  CUP_MOCKUP,
   FINAL_LOGO,
   SLIDES,
   STOREFRONT_MOCKUPS,
@@ -100,6 +101,12 @@ function SlideThumbnailVisual({ slide }: { slide: SlideDefinition }) {
           <MockupImage src={STOREFRONT_MOCKUPS[1].src} alt="" fallbackTitle="استیکر شیشه" />
         </div>
       );
+    case 'cup-packaging':
+      return (
+        <div className="w-full h-full bg-[#F2EDE6]">
+          <MockupImage src={CUP_MOCKUP.src} alt="" fallbackTitle="لیوان و اسلیو" />
+        </div>
+      );
     case 'apparel':
       return (
         <div className="w-full h-full grid grid-cols-3 gap-0.5 bg-[#E2DBD2]">
@@ -121,10 +128,10 @@ function SlideThumbnailVisual({ slide }: { slide: SlideDefinition }) {
 export function OverviewGrid({ currentIndex, onSelectSlide, onClose }: OverviewGridProps) {
   return (
     <div className="w-full h-full overflow-y-auto bg-[#FBF9F5] px-6 sm:px-10 lg:px-12 py-8 slide-enter">
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-7xl mx-auto">
         <div className="flex items-end justify-between gap-4 pb-5 border-b border-[#E2DBD2]">
           <div>
-            <p className="text-xs text-[#5C534E] mb-1">کافه روال · ۹ اسلاید</p>
+            <p className="text-xs text-[#5C534E] mb-1">کافه روال · ۱۰ اسلاید</p>
             <h1 className="text-2xl sm:text-3xl font-bold text-[#1C1917]">
               نمای کلی ارائه
             </h1>
@@ -139,7 +146,7 @@ export function OverviewGrid({ currentIndex, onSelectSlide, onClose }: OverviewG
           </button>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-8 pt-7">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-x-5 gap-y-7 pt-7">
           {SLIDES.map((slide, index) => {
             const isActive = index === currentIndex;
             return (

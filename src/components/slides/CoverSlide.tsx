@@ -24,7 +24,7 @@ export function CoverSlide({ onStart, onOpenOverview }: CoverSlideProps) {
             هویت بصری نهایی کافه روال
           </h1>
           <p className="mt-5 text-base sm:text-[17px] leading-[1.85] text-[#EED9DC]">
-            معرفی نشان رسمی منتخب برند با لبخندی آرام و ریلکس — دقیقاً به معنای «روال» — در کنار سیستم رنگی قرمز گیلاسی و اجرای هماهنگ روی تابلو سردر، شیشه، پیشبند و یونیفرم تیم.
+            معرفی نشان رسمی منتخب برند با لبخند طبیعی و آرام — دقیقاً به معنای «روال» — در کنار سیستم رنگی قرمز گیلاسی، بسته دانلود فایل‌های لوگو و اجرای هماهنگ روی سردر، لیوان بیرون‌بر، پیشبند و یونیفرم تیم.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -41,7 +41,7 @@ export function CoverSlide({ onStart, onOpenOverview }: CoverSlideProps) {
               onClick={onOpenOverview}
               className="px-2 py-2 text-sm font-medium text-[#FAF6F0] border-b border-[#FAF6F0]/40 hover:border-[#FAF6F0] transition-colors whitespace-nowrap shrink-0"
             >
-              مشاهده ۹ اسلاید
+              مشاهده ۱۰ اسلاید
             </button>
           </div>
         </div>
@@ -66,7 +66,7 @@ export function CoverSlide({ onStart, onOpenOverview }: CoverSlideProps) {
         <div className="w-full max-w-[340px] aspect-square flex items-center justify-center p-4">
           <MaskedLogo
             src={FINAL_LOGO.src}
-            alt="نشان رسمی کافه روال — بانوی جوان با روسری و لبخند ملایم"
+            alt="نشان رسمی کافه روال — بانوی جوان با لبخند طبیعی و آرام"
             color="#FFFFFF"
             className="max-h-full max-w-full object-contain"
           />

@@ -10,10 +10,10 @@ interface ApparelMockupsSlideProps {
 export function ApparelMockupsSlide({ onOpenLightbox }: ApparelMockupsSlideProps) {
   return (
     <SlideShell
-      number="۰۸"
+      number="۰۹"
       chapter="اجرای محیطی"
       title="ماکاپ پیشبند، ساک پارچه‌ای و یونیفرم"
-      subtitle="گلدوزی و چاپ سیلک هماهنگ نشان نهایی با لبخند آرام «روال» روی کتان طبیعی و پارچه قرمز گیلاسی (#6B0F1A). برای مشاهده دقیق‌تر کلیک کنید."
+      subtitle="گلدوزی و چاپ سیلک هماهنگ نشان نهایی با لبخند طبیعی و آرام «روال» روی کتان طبیعی و پارچه قرمز گیلاسی (#6B0F1A). برای مشاهده دقیق‌تر کلیک کنید."
     >
       <div className="flex-1 grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch min-h-0">
         {APPAREL_MOCKUPS.map((item) => (
