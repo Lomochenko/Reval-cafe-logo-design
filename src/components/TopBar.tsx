@@ -25,8 +25,8 @@ export function TopBar({
 }: TopBarProps) {
   const isOverview = viewMode === 'overview';
   const isBrand = !isOverview && (currentSlideIndex === 1 || currentSlideIndex === 2);
-  const isLogos = !isOverview && currentSlideIndex >= 3 && currentSlideIndex <= 5;
-  const isMockups = !isOverview && (currentSlideIndex === 8 || currentSlideIndex === 9);
+  const isLogo = !isOverview && (currentSlideIndex === 3 || currentSlideIndex === 5);
+  const isMockups = !isOverview && (currentSlideIndex === 6 || currentSlideIndex === 7);
 
   return (
     <header className="h-14 sm:h-16 px-4 sm:px-8 flex items-center justify-between gap-8 bg-[#FBF9F5] border-b border-[#E2DBD2] shrink-0">
@@ -68,16 +68,16 @@ export function TopBar({
           type="button"
           onClick={() => onJumpToSlide(3)}
           className={`py-1 border-b-2 transition-colors whitespace-nowrap shrink-0 ${
-            isLogos
+            isLogo
               ? 'border-[#6B0F1A] text-[#6B0F1A]'
               : 'border-transparent text-[#5C534E] hover:text-[#1C1917]'
           }`}
         >
-          اتودهای لوگو
+          نشان نهایی
         </button>
         <button
           type="button"
-          onClick={() => onJumpToSlide(8)}
+          onClick={() => onJumpToSlide(6)}
           className={`py-1 border-b-2 transition-colors whitespace-nowrap shrink-0 ${
             isMockups
               ? 'border-[#6B0F1A] text-[#6B0F1A]'

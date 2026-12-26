@@ -1,5 +1,5 @@
 import { ArrowLeft } from 'lucide-react';
-import { LOGO_OPTIONS } from '../../data/brand';
+import { FINAL_LOGO } from '../../data/brand';
 import { MaskedLogo } from '../MaskedLogo';
 
 interface CoverSlideProps {
@@ -16,15 +16,15 @@ export function CoverSlide({ onStart, onOpenOverview }: CoverSlideProps) {
           <span aria-hidden="true">·</span>
           <span className="ltr-code font-medium">Reval Cafe</span>
           <span aria-hidden="true">·</span>
-          <span>معرفی برند و طراحی لوگو</span>
+          <span>هویت بصری نهایی</span>
         </div>
 
         <div className="py-10 lg:py-0 max-w-xl">
           <h1 className="text-3xl sm:text-5xl lg:text-[3.1rem] font-extrabold leading-[1.2] tracking-tight text-[#FAF6F0]">
-            هویت بصری و طراحی لوگو کافه روال
+            هویت بصری نهایی کافه روال
           </h1>
           <p className="mt-5 text-base sm:text-[17px] leading-[1.85] text-[#EED9DC]">
-            آشنایی با شخصیت برند کافه روال، فلسفه طراحی نشان تجاری، بررسی برابر دو اتود پیشنهادی لوگو و مشاهده اجرای واقعی آن‌ها روی سردر، شیشه، پیشبند و یونیفرم تیم.
+            معرفی نشان رسمی منتخب برند با لبخندی آرام و ریلکس — دقیقاً به معنای «روال» — در کنار سیستم رنگی قرمز گیلاسی و اجرای هماهنگ روی تابلو سردر، شیشه، پیشبند و یونیفرم تیم.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -41,15 +41,15 @@ export function CoverSlide({ onStart, onOpenOverview }: CoverSlideProps) {
               onClick={onOpenOverview}
               className="px-2 py-2 text-sm font-medium text-[#FAF6F0] border-b border-[#FAF6F0]/40 hover:border-[#FAF6F0] transition-colors whitespace-nowrap shrink-0"
             >
-              مشاهده ۱۲ اسلاید
+              مشاهده ۹ اسلاید
             </button>
           </div>
         </div>
 
         <div className="pt-6 border-t border-[#FAF6F0]/15 grid grid-cols-3 gap-6 max-w-lg text-xs">
           <div>
-            <p className="text-[#E6CDD0]">اتودهای نهایی</p>
-            <p className="mt-1 text-sm font-semibold text-[#FAF6F0]">اتود الف و ب</p>
+            <p className="text-[#E6CDD0]">نشان رسمی</p>
+            <p className="mt-1 text-sm font-semibold text-[#FAF6F0]">نسخه نهایی</p>
           </div>
           <div>
             <p className="text-[#E6CDD0]">رنگ امضا</p>
@@ -62,34 +62,18 @@ export function CoverSlide({ onStart, onOpenOverview }: CoverSlideProps) {
         </div>
       </div>
 
-      <div className="lg:col-span-5 bg-[#560B14] border-t lg:border-t-0 lg:border-r border-[#FAF6F0]/12 p-8 sm:p-12 flex flex-col justify-center gap-8">
-        <div className="flex flex-col items-center text-center pb-8 border-b border-[#FAF6F0]/12">
-          <div className="h-32 sm:h-36 w-full max-w-[260px] flex items-center justify-center">
-            <MaskedLogo
-              src={LOGO_OPTIONS['option-a'].src}
-              alt="اتود الف کافه روال — بانوی جوان با روسری"
-              color="#FFFFFF"
-              className="max-h-full max-w-full object-contain"
-            />
-          </div>
-          <p className="mt-4 text-xs text-[#E6CDD0]">
-            اتود الف · بانوی جوان با روسری
-          </p>
+      <div className="lg:col-span-5 bg-[#560B14] border-t lg:border-t-0 lg:border-r border-[#FAF6F0]/12 p-8 sm:p-12 flex flex-col items-center justify-center text-center">
+        <div className="w-full max-w-[340px] aspect-square flex items-center justify-center p-4">
+          <MaskedLogo
+            src={FINAL_LOGO.src}
+            alt="نشان رسمی کافه روال — بانوی جوان با روسری و لبخند ملایم"
+            color="#FFFFFF"
+            className="max-h-full max-w-full object-contain"
+          />
         </div>
-
-        <div className="flex flex-col items-center text-center">
-          <div className="h-32 sm:h-36 w-full max-w-[260px] flex items-center justify-center">
-            <MaskedLogo
-              src={LOGO_OPTIONS['option-b'].src}
-              alt="اتود ب کافه روال — مادربزرگ رترو"
-              color="#FFFFFF"
-              className="max-h-full max-w-full object-contain"
-            />
-          </div>
-          <p className="mt-4 text-xs text-[#E6CDD0]">
-            اتود ب · مادربزرگ رترو
-          </p>
-        </div>
+        <p className="mt-4 text-xs text-[#E6CDD0]">
+          {FINAL_LOGO.subtitle} · {FINAL_LOGO.visualFocus}
+        </p>
       </div>
     </div>
   );

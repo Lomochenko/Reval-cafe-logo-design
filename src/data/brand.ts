@@ -9,12 +9,11 @@ export interface ColorToken {
   note: string;
 }
 
-export interface LogoOption {
-  id: 'option-a' | 'option-b';
-  code: string;
+export interface BrandLogoInfo {
   title: string;
-  shortTitle: string;
+  subtitle: string;
   src: string;
+  previousSrc: string;
   tagline: string;
   description: string;
   traits: string[];
@@ -38,17 +37,11 @@ export interface MockupAsset {
   id: string;
   category: 'storefront' | 'apparel';
   title: string;
-  optionLabel: string;
+  detailLabel: string;
   surfaceLabel: string;
   specNote: string;
   src: string;
   aspectClass: string;
-}
-
-export interface ComparisonRow {
-  dimension: string;
-  optionA: string;
-  optionB: string;
 }
 
 export interface SlideDefinition {
@@ -81,13 +74,13 @@ export function toFaDigits(value: string | number): string {
 export const BRAND_PILLARS: BrandPillar[] = [
   {
     number: '۰۱',
-    title: 'اصالت روزمره و مهمان‌نوازی گرم',
-    body: 'کافه روال صرفاً یک ایستگاه فروش قهوه نیست؛ فضایی است برای مکث در میانه شلوغی شهر، با حال‌وهوایی صمیمی، باوقار و به‌یادماندنی.',
+    title: 'ریلکس، آرام و بی‌دغدغه',
+    body: '«روال» یعنی همه‌چیز آرام، روان و سر جای خودش است؛ فضایی برای نفس‌کشیدن در میانه شلوغی شهر با قهوه‌ای باکیفیت و حال‌وهوایی خونسرد و دلنشین.',
   },
   {
     number: '۰۲',
-    title: 'شخصیت متمایز و داستان‌گو',
-    body: 'به‌جای تکیه بر نشانه‌های تکراری مثل دانه قهوه، برند با یک شخصیت مصور رترو و با‌وقار تعریف می‌شود که در همان نگاه اول ارتباط انسانی برقرار می‌کند.',
+    title: 'شخصیت متمایز و بااعتمادبه‌نفس',
+    body: 'به‌جای نشانه‌های تکراری مثل دانه قهوه، هویت برند با یک کاراکتر جوان، خونسرد و خوش‌استایل تعریف می‌شود که با لبخندی آرام حس ریلکس‌بودن «روال» را منتقل می‌کند.',
   },
   {
     number: '۰۳',
@@ -100,9 +93,9 @@ export const LOGO_ANATOMY: DesignAnatomyItem[] = [
   {
     number: '۰۱',
     label: 'کاراکتر اصلی',
-    title: 'شخصیت رترو با روسری خال‌دار و عینک آفتابی',
+    title: 'بانوی جوان با روسری خال‌دار و عینک آفتابی',
     description:
-      'چهره‌ای با اعتمادبه‌نفس، کمی شوخ‌طبع و کاملاً متمایز که به کافه روال چهره و هویت زنده می‌بخشد و برند را در ذهن مخاطب ماندگار می‌کند.',
+      'چهره‌ای خونسرد و راحت با لبخندی ظریف و آرام؛ بدون هیجان اغراق‌شده و بدون اخم، تا دقیقاً روحیه ریلکس و «روال» برند را در یک نگاه نشان دهد.',
   },
   {
     number: '۰۲',
@@ -119,6 +112,23 @@ export const LOGO_ANATOMY: DesignAnatomyItem[] = [
       'نام برند با فونت سنگین و ساختارمند در دو ردیف قرار گرفته تا از فاصله دور روی سردر و تابلو پرچمی کاملاً خوانا باشد و با کاراکتر تعادل بسازد.',
   },
 ];
+
+export const FINAL_LOGO: BrandLogoInfo = {
+  title: 'بانوی جوان با روسری',
+  subtitle: 'نشان رسمی و نهایی کافه روال',
+  src: '/src/assets/images/reval_logo_chill_1798294465637.jpg',
+  previousSrc: '/assets/aistudio/Retro_Scarfed_Coffee_Shop_Logo_8f35d45e.png',
+  tagline: 'آرام، خونسرد و ریلکس — دقیقاً به معنای «روال».',
+  description:
+    'در نسخه نهایی، تمام اجزای صورت و استایل خاص شخصیت اصلی بدون کوچک‌ترین تغییر حفظ شده‌اند؛ تنها خط لب‌ها به یک لبخند نرم، بسته و بسیار آرام تبدیل شده است تا حس ریلکس، بی‌دغدغه و دلنشین «روال» به‌صورت یکسان در لوگو و تمام ماکاپ‌ها دیده شود.',
+  traits: [
+    'حفظ صددرصدی فرم ابروها، عینک آفتابی، بینی، صورت و استایل اصلی کاراکتر.',
+    'لبخند نرم و بسته با حس آرامش و راحتی — همسو با معنای «روال» (chill & relaxing).',
+    'هماهنگی کامل و یکسان لبخند در لوگوی اصلی و تمام ماکاپ‌های سردر، شیشه و پوشاک.',
+  ],
+  bestFor: ['تابلو سردر و پرچمی', 'استیکر شیشه وینیل', 'پیشبند، ساک پارچه‌ای و یونیفرم'],
+  visualFocus: 'خونسرد و ریلکس · لبخند آرام',
+};
 
 export const BRAND_COLORS: ColorToken[] = [
   {
@@ -173,71 +183,6 @@ export const BRAND_COLORS: ColorToken[] = [
   },
 ];
 
-export const LOGO_OPTIONS: Record<'option-a' | 'option-b', LogoOption> = {
-  'option-a': {
-    id: 'option-a',
-    code: 'اتود الف',
-    title: 'بانوی جوان با روسری',
-    shortTitle: 'بانوی جوان',
-    src: '/assets/aistudio/Retro_Scarfed_Coffee_Shop_Logo_8f35d45e.png',
-    tagline: 'وقار مدرن با چاشنی نوستالژی و جذابیت امروزی.',
-    description:
-      'شخصیتی جوان، خوش‌استایل و مصمم با روسری خال‌دار، عینک آفتابی و یقه پیراهن کلاسیک که فنجان داغ قهوه را در کنار نوشتار متراکم RE VAL نگه داشته است.',
-    traits: [
-      'خطوط بازتر و خلوت‌تر که در اندازه‌های کوچک و پروفایل دیجیتال به‌خوبی خوانا می‌مانند.',
-      'حس‌و‌حال مدرن و شهری که به‌طور ویژه با مخاطبان جوان، خلاق و شاغل ارتباط می‌گیرد.',
-      'هندسه تمیز یقه و گوشواره‌ها اجرای بسیار دقیقی روی گلدوزی پارچه و برش وینیل ایجاد می‌کند.',
-    ],
-    bestFor: ['استیکر شیشه وینیل', 'ساک پارچه‌ای مینیمال', 'هویت دیجیتال و شبکه‌های اجتماعی'],
-    visualFocus: 'اصالت معاصر',
-  },
-  'option-b': {
-    id: 'option-b',
-    code: 'اتود ب',
-    title: 'مادربزرگ رترو',
-    shortTitle: 'مادربزرگ رترو',
-    src: '/assets/aistudio/Retro_Grandma_Coffee_Shop_Logo_7923ac90.png',
-    tagline: 'شخصیتی فراموش‌نشدنی، گرم و ریشه‌دار در فرهنگ کافه‌نشینی.',
-    description:
-      'کاراکتری باحال و بااعتمادبه‌نفس از یک مادربزرگ رترو با روسری گره‌زده خال‌دار و عینک تیره که گرمی مهمان‌نوازی سنتی را با طنز و جسارت مدرن پیوند می‌دهد.',
-    traits: [
-      'به‌شدت به‌یادماندنی است و قدرت بالای وایرال‌شدن و معرفی دهان‌به‌دهان میان مشتریان دارد.',
-      'جزئیات شخصیتی پرانرژی که روی تابلوهای پرچمی و سردر خیابان نگاه رهگذران را متوقف می‌کند.',
-      'حس تجربه، صمیمیت بین‌نسلی و پایبندی به یک روتین دلنشین روزانه را تداعی می‌کند.',
-    ],
-    bestFor: ['تابلو پرچمی خیابانی', 'پیشبند قرمز گیلاسی باریستا', 'تیشرت و یونیفرم کلکسیونری تیم'],
-    visualFocus: 'داستان‌گویی کاراکترمحور',
-  },
-};
-
-export const COMPARISON_ROWS: ComparisonRow[] = [
-  {
-    dimension: 'شخصیت برند',
-    optionA: 'شیک، باوقار، رتروی امروزی',
-    optionB: 'جسور، صمیمی، شوخ‌طبع و ماندگار',
-  },
-  {
-    dimension: 'مخاطب هدف غالب',
-    optionA: 'متخصصان خلاق و مشتریان روزانه شهری',
-    optionB: 'مخاطبان متنوع محلی و خانوادگی',
-  },
-  {
-    dimension: 'خوانایی در تابلو سردر',
-    optionA: 'بسیار تمیز در فواصل متوسط و دور',
-    optionB: 'سیلوئت قدرتمند با نقطه کانونی جذاب',
-  },
-  {
-    dimension: 'اجرا در ابعاد کوچک و دیجیتال',
-    optionA: 'جزئیات صورت ساده‌تر و بازتر',
-    optionB: 'خطوط چهره کمی متراکم‌تر زیر ۲۴ میلی‌متر',
-  },
-  {
-    dimension: 'جذابیت روی پوشاک و مرچ',
-    optionA: 'ظاهر ادیتوریال و مینیمال روی کتان کرم',
-    optionB: 'جلوه کلکسیونری و متمایز روی پارچه گیلاسی',
-  },
-];
-
 export const SURFACE_PRESETS: SurfacePreset[] = [
   {
     id: 'cherry',
@@ -287,66 +232,56 @@ export const SURFACE_PRESETS: SurfacePreset[] = [
 
 export const STOREFRONT_MOCKUPS: MockupAsset[] = [
   {
-    id: 'storefront-a',
+    id: 'storefront-final',
     category: 'storefront',
-    title: 'اتود الف — تابلو سردر و پرچمی',
-    optionLabel: 'اتود الف · بانوی جوان با روسری',
+    title: 'تابلو سردر، پرچمی و در ورودی',
+    detailLabel: 'نشان نهایی کافه روال با لبخند آرام',
     surfaceLabel: 'نمای آلومینیومی مات با رنگ #6B0F1A',
     specNote: 'ترکیب سنگ‌آهکی روشن، قاب برنزی تیره و حروف سفید برجسته روی پس‌زمینه قرمز گیلاسی در نور طبیعی صبح.',
-    src: '/src/assets/images/mockup_storefront_a_1798011484507.jpg',
-    aspectClass: 'aspect-[16/9]',
-  },
-  {
-    id: 'storefront-b',
-    category: 'storefront',
-    title: 'اتود ب — تابلو سردر و پرچمی',
-    optionLabel: 'اتود ب · مادربزرگ رترو',
-    surfaceLabel: 'نمای آلومینیومی مات با رنگ #6B0F1A',
-    specNote: 'اجرای کاملاً هم‌سنگ در همان قاب معماری برای سنجش قدرت جذب مخاطب و خوانایی تابلو پرچمی عمودی.',
-    src: '/src/assets/images/mockup_storefront_b_1798011485718.jpg',
+    src: '/src/assets/images/mockup_storefront_chill_1798294500873.jpg',
     aspectClass: 'aspect-[16/9]',
   },
   {
     id: 'window-decal',
     category: 'storefront',
     title: 'استیکر شیشه وینیل مات',
-    optionLabel: 'اجرای بیرونی روی شیشه نما',
+    detailLabel: 'اجرای بیرونی روی شیشه نما',
     surfaceLabel: 'برش وینیل سفید بدون کادر',
-    specNote: 'اجرای تمیز و برش‌خورده دور تا دور کاراکتر بدون پس‌زمینه مربعی که دید به فضای گرم داخلی کافه را حفظ می‌کند.',
-    src: '/src/assets/images/mockup_window_decal_1798011486566.jpg',
+    specNote: 'اجرای تمیز و برش‌خورده دور تا دور نشان نهایی بدون پس‌زمینه مربعی که دید به فضای گرم داخلی کافه را حفظ می‌کند.',
+    src: '/src/assets/images/mockup_window_decal_chill_1798294501690.jpg',
     aspectClass: 'aspect-[4/3]',
   },
 ];
 
 export const APPAREL_MOCKUPS: MockupAsset[] = [
   {
-    id: 'apron-a',
+    id: 'apron-cream',
     category: 'apparel',
     title: 'پیشبند باریستا — کتان کرم',
-    optionLabel: 'اتود الف · بانوی جوان با روسری',
-    surfaceLabel: 'گلدوزی قرمز گیلاسی #6B0F1A روی کتان طبیعی',
-    specNote: 'پارچه ضخیم کتان با یراق برنزی مات، بند کمر گیلاسی و گلدوزی مستقیم لوگو بدون هیچ وصله یا پس‌زمینه اضافه.',
-    src: '/src/assets/images/mockup_apron_a_1798011488819.jpg',
+    detailLabel: 'گلدوزی قرمز گیلاسی #6B0F1A',
+    surfaceLabel: 'کتان طبیعی با بند کمر گیلاسی',
+    specNote: 'پارچه ضخیم کتان با یراق برنزی مات، بند کمر گیلاسی و گلدوزی مستقیم نشان نهایی بدون هیچ وصله یا پس‌زمینه اضافه.',
+    src: '/src/assets/images/mockup_apron_cream_chill_1798294502920.jpg',
     aspectClass: 'aspect-[3/4]',
   },
   {
-    id: 'apron-b',
+    id: 'apron-cherry',
     category: 'apparel',
     title: 'پیشبند باریستا — قرمز گیلاسی',
-    optionLabel: 'اتود ب · مادربزرگ رترو',
-    surfaceLabel: 'گلدوزی سفید خالص روی پارچه #6B0F1A',
+    detailLabel: 'گلدوزی سفید خالص روی #6B0F1A',
+    surfaceLabel: 'کانواس ضخیم قرمز گیلاسی',
     specNote: 'پارچه تمام‌رنگ قرمز گیلاسی با قفل‌های برنجی و نخ سفید پرکنتراست برای بیشترین دید پشت بار قهوه.',
-    src: '/src/assets/images/mockup_apron_b_1798011489292.jpg',
+    src: '/src/assets/images/mockup_apron_cherry_chill_1798294504977.jpg',
     aspectClass: 'aspect-[3/4]',
   },
   {
     id: 'tote-uniform',
     category: 'apparel',
     title: 'ساک پارچه‌ای و تیشرت یونیفرم',
-    optionLabel: 'ساک اتود الف · تیشرت اتود ب',
-    surfaceLabel: 'چاپ سیلک تک‌رنگ روی کتان سنگین',
-    specNote: 'پک هماهنگ فروشگاهی و یونیفرم کارکنان که هر دو کاراکتر را در چاپ تک‌رنگ روی کتان کرم و گیلاسی به نمایش می‌گذارد.',
-    src: '/src/assets/images/mockup_tote_uniform_1798011487006.jpg',
+    detailLabel: 'چاپ تک‌رنگ نشان نهایی برند',
+    surfaceLabel: 'کتان سنگین کرم و قرمز گیلاسی',
+    specNote: 'پک هماهنگ فروشگاهی و یونیفرم کارکنان با چاپ سیلک تمیز نشان نهایی روی ساک نچرال و تیشرت قرمز گیلاسی.',
+    src: '/src/assets/images/mockup_tote_uniform_chill_1798294503383.jpg',
     aspectClass: 'aspect-[4/3]',
   },
 ];
@@ -357,7 +292,7 @@ export const SLIDES: SlideDefinition[] = [
     number: '۰۱',
     title: 'هویت بصری کافه روال',
     chapter: 'آغاز ارائه',
-    summary: 'معرفی برند، فلسفه طراحی لوگو و دو اتود پیشنهادی.',
+    summary: 'معرفی رسمی برند، نشان تجاری نهایی و سیستم رنگی قرمز گیلاسی.',
   },
   {
     id: 'brand-intro',
@@ -374,66 +309,45 @@ export const SLIDES: SlideDefinition[] = [
     summary: 'ساختار کاراکتر مصور، نماد قهوه و تایپوگرافی قدرتمند RE VAL.',
   },
   {
-    id: 'option-a',
+    id: 'final-logo',
     number: '۰۴',
-    title: 'اتود الف — بانوی جوان با روسری',
-    chapter: 'اتودهای لوگو',
-    summary: 'معرفی کامل ویژگی‌ها، لحن و بهترین کاربردهای اتود الف.',
-  },
-  {
-    id: 'option-b',
-    number: '۰۵',
-    title: 'اتود ب — مادربزرگ رترو',
-    chapter: 'اتودهای لوگو',
-    summary: 'معرفی کامل ویژگی‌ها، لحن و بهترین کاربردهای اتود ب.',
-  },
-  {
-    id: 'comparison',
-    number: '۰۶',
-    title: 'مقایسه دو اتود لوگو',
-    chapter: 'ارزیابی برابر',
-    summary: 'بررسی هم‌وزن دو اتود در معیارهای کلیدی تابلو، دیجیتال و پوشاک.',
+    title: 'نشان نهایی با لبخند آرام',
+    chapter: 'لوگوی رسمی',
+    summary: 'معرفی نسخه نهایی بانوی جوان با لبخند ریلکس «روال» و مقایسه قبل و بعد.',
   },
   {
     id: 'palette',
-    number: '۰۷',
+    number: '۰۵',
     title: 'سیستم رنگی برند',
     chapter: 'پالت رنگی',
     summary: 'معرفی قرمز گیلاسی #6B0F1A، رنگ‌های مکمل و مقایسه با تن مرجع.',
   },
   {
     id: 'variations',
-    number: '۰۸',
+    number: '۰۶',
     title: 'تنوع اجرا و پس‌زمینه‌ها',
     chapter: 'انعطاف هویت',
-    summary: 'پیش‌نمایش تعاملی هر دو لوگو روی چهار بستر رنگی مصوب.',
+    summary: 'پیش‌نمایش یکپارچه نشان نهایی روی چهار بستر رنگی مصوب.',
   },
   {
     id: 'storefronts',
-    number: '۰۹',
+    number: '۰۷',
     title: 'ماکاپ سردر و شیشه مغازه',
     chapter: 'اجرای محیطی',
     summary: 'تصویر واقعی تابلو نما، تابلو پرچمی و استیکر وینیل شیشه.',
   },
   {
     id: 'apparel',
-    number: '۱۰',
+    number: '۰۸',
     title: 'ماکاپ پیشبند، ساک و یونیفرم',
     chapter: 'اجرای محیطی',
     summary: 'گلدوزی پیشبند باریستا، ساک پارچه‌ای کتان و تیشرت تیم.',
   },
   {
     id: 'guidelines',
-    number: '۱۱',
-    title: 'استانداردهای اجرایی لوگو',
-    chapter: 'راهنمای کاربرد',
-    summary: 'قانون حریم امن و حداقل ابعاد مجاز در چاپ و دیجیتال.',
-  },
-  {
-    id: 'closing',
-    number: '۱۲',
-    title: 'جمع‌بندی و گام‌های بعدی',
-    chapter: 'پایان ارائه',
-    summary: 'مسیر انتخاب نهایی و اشتراک‌گذاری با تمام اعضای تیم.',
+    number: '۰۹',
+    title: 'استانداردها و جمع‌بندی نهایی',
+    chapter: 'راهنمای تولید',
+    summary: 'قانون حریم امن، حداقل ابعاد چاپ و لینک اشتراک‌گذاری با تیم.',
   },
 ];

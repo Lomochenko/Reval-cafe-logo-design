@@ -1,7 +1,7 @@
 import { X } from 'lucide-react';
 import {
   APPAREL_MOCKUPS,
-  LOGO_OPTIONS,
+  FINAL_LOGO,
   SLIDES,
   STOREFRONT_MOCKUPS,
   SlideDefinition,
@@ -20,19 +20,13 @@ function SlideThumbnailVisual({ slide }: { slide: SlideDefinition }) {
     case 'cover':
       return (
         <div className="w-full h-full bg-[#6B0F1A] p-4 flex flex-col justify-between text-[#FAF6F0]">
-          <span className="text-[10px] text-[#E6CDD0]">هویت بصری و طراحی لوگو</span>
-          <div className="flex items-center justify-center gap-3 flex-1 min-h-0">
+          <span className="text-[10px] text-[#E6CDD0]">هویت بصری نهایی</span>
+          <div className="flex items-center justify-center flex-1 min-h-0">
             <MaskedLogo
-              src={LOGO_OPTIONS['option-a'].src}
+              src={FINAL_LOGO.src}
               alt=""
               color="#FFFFFF"
-              className="h-12 w-auto object-contain"
-            />
-            <MaskedLogo
-              src={LOGO_OPTIONS['option-b'].src}
-              alt=""
-              color="#FFFFFF"
-              className="h-12 w-auto object-contain"
+              className="h-14 w-auto object-contain"
             />
           </div>
           <span className="text-xs font-bold">کافه روال</span>
@@ -60,7 +54,7 @@ function SlideThumbnailVisual({ slide }: { slide: SlideDefinition }) {
           </div>
           <div className="h-full bg-[#6B0F1A] rounded-[2px] flex items-center justify-center p-2">
             <MaskedLogo
-              src={LOGO_OPTIONS['option-a'].src}
+              src={FINAL_LOGO.src}
               alt=""
               color="#FFFFFF"
               className="h-12 w-auto object-contain"
@@ -68,47 +62,15 @@ function SlideThumbnailVisual({ slide }: { slide: SlideDefinition }) {
           </div>
         </div>
       );
-    case 'option-a':
+    case 'final-logo':
       return (
         <div className="w-full h-full bg-[#6B0F1A] flex items-center justify-center p-4">
           <MaskedLogo
-            src={LOGO_OPTIONS['option-a'].src}
+            src={FINAL_LOGO.src}
             alt=""
             color="#FFFFFF"
             className="h-16 w-auto object-contain"
           />
-        </div>
-      );
-    case 'option-b':
-      return (
-        <div className="w-full h-full bg-[#6B0F1A] flex items-center justify-center p-4">
-          <MaskedLogo
-            src={LOGO_OPTIONS['option-b'].src}
-            alt=""
-            color="#FFFFFF"
-            className="h-16 w-auto object-contain"
-          />
-        </div>
-      );
-    case 'comparison':
-      return (
-        <div className="w-full h-full bg-[#FBF9F5] p-3 grid grid-cols-2 gap-2 items-center">
-          <div className="h-full bg-[#6B0F1A] flex items-center justify-center p-2 rounded-[2px]">
-            <MaskedLogo
-              src={LOGO_OPTIONS['option-a'].src}
-              alt=""
-              color="#FFFFFF"
-              className="h-11 w-auto object-contain"
-            />
-          </div>
-          <div className="h-full bg-[#6B0F1A] flex items-center justify-center p-2 rounded-[2px]">
-            <MaskedLogo
-              src={LOGO_OPTIONS['option-b'].src}
-              alt=""
-              color="#FFFFFF"
-              className="h-11 w-auto object-contain"
-            />
-          </div>
         </div>
       );
     case 'palette':
@@ -134,36 +96,23 @@ function SlideThumbnailVisual({ slide }: { slide: SlideDefinition }) {
     case 'storefronts':
       return (
         <div className="w-full h-full grid grid-cols-2 gap-0.5 bg-[#E2DBD2]">
-          <MockupImage src={STOREFRONT_MOCKUPS[0].src} alt="" fallbackTitle="سردر اتود الف" />
-          <MockupImage src={STOREFRONT_MOCKUPS[1].src} alt="" fallbackTitle="سردر اتود ب" />
+          <MockupImage src={STOREFRONT_MOCKUPS[0].src} alt="" fallbackTitle="تابلو سردر" />
+          <MockupImage src={STOREFRONT_MOCKUPS[1].src} alt="" fallbackTitle="استیکر شیشه" />
         </div>
       );
     case 'apparel':
       return (
         <div className="w-full h-full grid grid-cols-3 gap-0.5 bg-[#E2DBD2]">
-          <MockupImage src={APPAREL_MOCKUPS[0].src} alt="" fallbackTitle="پیشبند الف" />
-          <MockupImage src={APPAREL_MOCKUPS[1].src} alt="" fallbackTitle="پیشبند ب" />
+          <MockupImage src={APPAREL_MOCKUPS[0].src} alt="" fallbackTitle="پیشبند کرم" />
+          <MockupImage src={APPAREL_MOCKUPS[1].src} alt="" fallbackTitle="پیشبند گیلاسی" />
           <MockupImage src={APPAREL_MOCKUPS[2].src} alt="" fallbackTitle="ساک و یونیفرم" />
-        </div>
-      );
-    case 'guidelines':
-      return (
-        <div className="w-full h-full bg-[#F2EDE6] p-3.5 flex flex-col justify-between">
-          <div className="flex items-center gap-2">
-            <div className="w-9 h-7 border border-dashed border-[#6B0F1A] bg-[#6B0F1A]/10" />
-            <div className="flex-1 space-y-1">
-              <div className="h-1.5 w-full bg-[#1C1917]/20" />
-              <div className="h-1.5 w-2/3 bg-[#1C1917]/15" />
-            </div>
-          </div>
-          <span className="text-[10px] text-[#5C534E]">حریم امن و ابعاد</span>
         </div>
       );
     default:
       return (
         <div className="w-full h-full bg-[#6B0F1A] p-3.5 flex flex-col justify-center items-center text-center text-[#FAF6F0]">
-          <span className="text-xs font-bold">جمع‌بندی نهایی</span>
-          <span className="text-[10px] text-[#E6CDD0] mt-1">انتخاب اتود الف یا ب</span>
+          <span className="text-xs font-bold">استانداردها و اجرا</span>
+          <span className="text-[10px] text-[#E6CDD0] mt-1">آماده تولید نهایی</span>
         </div>
       );
   }
@@ -172,10 +121,10 @@ function SlideThumbnailVisual({ slide }: { slide: SlideDefinition }) {
 export function OverviewGrid({ currentIndex, onSelectSlide, onClose }: OverviewGridProps) {
   return (
     <div className="w-full h-full overflow-y-auto bg-[#FBF9F5] px-6 sm:px-10 lg:px-12 py-8 slide-enter">
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         <div className="flex items-end justify-between gap-4 pb-5 border-b border-[#E2DBD2]">
           <div>
-            <p className="text-xs text-[#5C534E] mb-1">کافه روال · ۱۲ اسلاید</p>
+            <p className="text-xs text-[#5C534E] mb-1">کافه روال · ۹ اسلاید</p>
             <h1 className="text-2xl sm:text-3xl font-bold text-[#1C1917]">
               نمای کلی ارائه
             </h1>
@@ -190,7 +139,7 @@ export function OverviewGrid({ currentIndex, onSelectSlide, onClose }: OverviewG
           </button>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-7 pt-7">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-8 pt-7">
           {SLIDES.map((slide, index) => {
             const isActive = index === currentIndex;
             return (

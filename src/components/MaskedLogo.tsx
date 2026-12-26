@@ -78,8 +78,8 @@ function loadParsedMask(src: string): Promise<ParsedMask> {
             const tB = (b - bgB) / Math.max(1, 255 - bgB);
             const t = Math.max(0, Math.min(1, tR * 0.25 + tG * 0.4 + tB * 0.35));
 
-            // Light noise gate to keep the background crisp & anti-aliased edges smooth.
-            const alphaVal = t < 0.06 ? 0 : t > 0.94 ? 255 : Math.round(((t - 0.06) / 0.88) * 255);
+            // Light noise gate to keep the background crisp & JPEG edges spotless.
+            const alphaVal = t < 0.12 ? 0 : t > 0.88 ? 255 : Math.round(((t - 0.12) / 0.76) * 255);
             rawAlpha[idx] = alphaVal;
 
             if (alphaVal > 24) {

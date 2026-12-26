@@ -8,48 +8,43 @@ interface StorefrontMockupsSlideProps {
 }
 
 export function StorefrontMockupsSlide({ onOpenLightbox }: StorefrontMockupsSlideProps) {
-  const [storefrontA, storefrontB, windowDecal] = STOREFRONT_MOCKUPS;
+  const [storefront, windowDecal] = STOREFRONT_MOCKUPS;
 
   return (
     <SlideShell
-      number="۰۹"
+      number="۰۷"
       chapter="اجرای محیطی"
       title="ماکاپ تابلو سردر و شیشه مغازه"
-      subtitle="تجسم واقعی هر دو اتود روی نمای قرمز گیلاسی (#6B0F1A)، تابلو پرچمی و شیشه ورودی. برای بزرگ‌نمایی روی هر تصویر کلیک کنید."
+      subtitle="اجرای هماهنگ نشان نهایی با لبخند آرام «روال» روی نمای قرمز گیلاسی (#6B0F1A)، تابلو پرچمی و شیشه ورودی. برای بزرگ‌نمایی کلیک کنید."
     >
       <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch min-h-0">
-        <div className="lg:col-span-8 flex flex-col gap-5">
-          {[storefrontA, storefrontB].map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => onOpenLightbox(item)}
-              className="group relative flex-1 min-h-[180px] rounded-md overflow-hidden border border-[#E2DBD2] text-right bg-[#F2EDE6] focus-visible:outline-2 focus-visible:outline-[#6B0F1A]"
-            >
-              <MockupImage
-                src={item.src}
-                alt={item.title}
-                fallbackTitle={item.title}
-                className="transition-transform duration-300 group-hover:scale-[1.02]"
-              />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-4 pt-8 pb-3 flex items-end justify-between gap-4">
-                <div>
-                  <h2 className="text-sm font-bold text-[#FAF6F0]">{item.title}</h2>
-                  <p className="text-xs text-[#E6DDD8]">{item.surfaceLabel}</p>
-                </div>
-                <span className="inline-flex items-center gap-1.5 text-xs text-[#FAF6F0]/90 whitespace-nowrap shrink-0">
-                  <Maximize2 className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>بزرگ‌نمایی</span>
-                </span>
-              </div>
-            </button>
-          ))}
-        </div>
+        <button
+          type="button"
+          onClick={() => onOpenLightbox(storefront)}
+          className="lg:col-span-8 group relative rounded-md overflow-hidden border border-[#E2DBD2] text-right bg-[#F2EDE6] min-h-[280px] focus-visible:outline-2 focus-visible:outline-[#6B0F1A]"
+        >
+          <MockupImage
+            src={storefront.src}
+            alt={storefront.title}
+            fallbackTitle={storefront.title}
+            className="transition-transform duration-300 group-hover:scale-[1.02]"
+          />
+          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-5 pt-10 pb-4 flex items-end justify-between gap-4">
+            <div>
+              <h2 className="text-base font-bold text-[#FAF6F0]">{storefront.title}</h2>
+              <p className="text-xs text-[#E6DDD8] mt-0.5">{storefront.surfaceLabel}</p>
+            </div>
+            <span className="inline-flex items-center gap-1.5 text-xs text-[#FAF6F0]/90 whitespace-nowrap shrink-0">
+              <Maximize2 className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>بزرگ‌نمایی</span>
+            </span>
+          </div>
+        </button>
 
         <button
           type="button"
           onClick={() => onOpenLightbox(windowDecal)}
-          className="lg:col-span-4 group relative rounded-md overflow-hidden border border-[#E2DBD2] text-right bg-[#F2EDE6] flex flex-col min-h-[260px] focus-visible:outline-2 focus-visible:outline-[#6B0F1A]"
+          className="lg:col-span-4 group relative rounded-md overflow-hidden border border-[#E2DBD2] text-right bg-[#F2EDE6] flex flex-col min-h-[280px] focus-visible:outline-2 focus-visible:outline-[#6B0F1A]"
         >
           <div className="flex-1 min-h-0 relative overflow-hidden">
             <MockupImage

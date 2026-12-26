@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Check, Copy } from 'lucide-react';
-import { BRAND_COLORS, LOGO_OPTIONS } from '../../data/brand';
+import { BRAND_COLORS, FINAL_LOGO } from '../../data/brand';
 import { MaskedLogo } from '../MaskedLogo';
 import { SlideShell } from '../SlideShell';
 
@@ -18,7 +18,7 @@ export function PaletteEvolutionSlide() {
 
   return (
     <SlideShell
-      number="۰۷"
+      number="۰۵"
       chapter="پالت رنگی"
       title="سیستم رنگی برند"
       subtitle="قرمز گیلاسی (#6B0F1A) رنگ اصلی و امضای کافه روال است؛ در کنار بسترهای خنثی گرم برای خوانایی و وقار در تمام نقاط تماس."
@@ -80,21 +80,13 @@ export function PaletteEvolutionSlide() {
               </button>
             </div>
 
-            <div className="my-4 h-24 sm:h-28 flex items-center justify-center gap-10">
+            <div className="my-4 h-24 sm:h-28 flex items-center justify-center">
               <MaskedLogo
-                src={LOGO_OPTIONS['option-a'].src}
-                alt="اتود الف روی قرمز گیلاسی"
+                src={FINAL_LOGO.src}
+                alt="نشان نهایی کافه روال روی قرمز گیلاسی"
                 color="#FFFFFF"
-                className="max-h-full max-w-[180px] object-contain"
+                className="max-h-full max-w-[220px] object-contain"
               />
-              {!showBaselineCompare && (
-                <MaskedLogo
-                  src={LOGO_OPTIONS['option-b'].src}
-                  alt="اتود ب روی قرمز گیلاسی"
-                  color="#FFFFFF"
-                  className="max-h-full max-w-[180px] object-contain hidden sm:block"
-                />
-              )}
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#F2D2D6]">
@@ -131,10 +123,10 @@ export function PaletteEvolutionSlide() {
 
               <div className="my-4 h-24 sm:h-28 flex items-center justify-center">
                 <MaskedLogo
-                  src={LOGO_OPTIONS['option-a'].src}
-                  alt="اتود الف روی آلبالویی تیره"
+                  src={FINAL_LOGO.src}
+                  alt="نشان نهایی کافه روال روی آلبالویی تیره"
                   color="#FFFFFF"
-                  className="max-h-full max-w-[180px] object-contain"
+                  className="max-h-full max-w-[220px] object-contain"
                 />
               </div>
 

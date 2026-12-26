@@ -38,7 +38,7 @@ export function LightboxModal({ asset, onClose }: LightboxModalProps) {
               {asset.title}
             </h2>
             <p className="text-xs text-[#5C534E] truncate">
-              {asset.optionLabel} · {asset.surfaceLabel}
+              {asset.detailLabel} · {asset.surfaceLabel}
             </p>
           </div>
           <button

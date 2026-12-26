@@ -10,16 +10,14 @@ import { OverviewGrid } from './components/OverviewGrid';
 import { TopBar } from './components/TopBar';
 import { ApparelMockupsSlide } from './components/slides/ApparelMockupsSlide';
 import { BrandIntroSlide } from './components/slides/BrandIntroSlide';
-import { ClosingSlide } from './components/slides/ClosingSlide';
-import { ComparisonSlide } from './components/slides/ComparisonSlide';
 import { CoverSlide } from './components/slides/CoverSlide';
+import { FinalLogoSlide } from './components/slides/FinalLogoSlide';
 import { GuidelinesSlide } from './components/slides/GuidelinesSlide';
 import { LockupVariationsSlide } from './components/slides/LockupVariationsSlide';
 import { LogoConceptSlide } from './components/slides/LogoConceptSlide';
-import { OptionShowcaseSlide } from './components/slides/OptionShowcaseSlide';
 import { PaletteEvolutionSlide } from './components/slides/PaletteEvolutionSlide';
 import { StorefrontMockupsSlide } from './components/slides/StorefrontMockupsSlide';
-import { LOGO_OPTIONS, MockupAsset, SLIDES } from './data/brand';
+import { MockupAsset, SLIDES } from './data/brand';
 
 function parseSlideFromHash(): number {
   const match = window.location.hash.match(/^#slide-(\d+)$/);
@@ -149,12 +147,8 @@ export default function App() {
         return <BrandIntroSlide />;
       case 'logo-concept':
         return <LogoConceptSlide />;
-      case 'option-a':
-        return <OptionShowcaseSlide slideNumber="۰۴" option={LOGO_OPTIONS['option-a']} />;
-      case 'option-b':
-        return <OptionShowcaseSlide slideNumber="۰۵" option={LOGO_OPTIONS['option-b']} />;
-      case 'comparison':
-        return <ComparisonSlide />;
+      case 'final-logo':
+        return <FinalLogoSlide />;
       case 'palette':
         return <PaletteEvolutionSlide />;
       case 'variations':
@@ -164,10 +158,8 @@ export default function App() {
       case 'apparel':
         return <ApparelMockupsSlide onOpenLightbox={setLightboxAsset} />;
       case 'guidelines':
-        return <GuidelinesSlide />;
-      case 'closing':
         return (
-          <ClosingSlide
+          <GuidelinesSlide
             linkCopied={linkCopied}
             onCopyLink={handleCopyLink}
             onOpenOverview={() => setViewMode('overview')}
