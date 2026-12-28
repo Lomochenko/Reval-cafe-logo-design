@@ -1,10 +1,23 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Ordibehesht";
+  src:
+    local("Ordibehesht"),
+    local("Ordibehesht Regular"),
+    local("Ordibehesht Bold"),
+    local("B Ordibehesht"),
+    local("Far_Ordibehesht"),
+    local("F_Ordibehesht");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
   --color-cherry: #6B0F1A;
   --color-cherry-deep: #560B14;
   --color-cherry-soft: #851826;
-  --color-maroon-original: #470206;
   --color-paper: #FBF9F5;
   --color-limestone: #F2EDE6;
   --color-hairline: #E2DBD2;
@@ -15,6 +28,8 @@
   --font-display: "Vazirmatn", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: "Vazirmatn", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-menu-en: "Barlow Condensed", "Impact", sans-serif;
+  --font-menu-fa: "Ordibehesht", "Lalezar", "Vazirmatn", sans-serif;
 }
 
 @layer base {
@@ -45,6 +60,14 @@
   direction: ltr;
   unicode-bidi: isolate;
   display: inline-block;
+}
+
+.font-menu-en {
+  font-family: var(--font-menu-en);
+}
+
+.font-menu-fa {
+  font-family: var(--font-menu-fa);
 }
 
 @keyframes slideEnter {
@@ -81,5 +104,68 @@
   .slide-enter,
   .modal-enter {
     animation: none;
+  }
+}
+
+/* Paper menu color theme tokens (Option 1: Cherry, Option 2: Tomato & Cream) */
+[data-menu-theme='cherry'] {
+  --menu-primary: #6B0F1A;
+  --menu-paper: #FBF9F5;
+  --menu-on-primary: #FAF6F0;
+  --menu-divider: rgba(107, 15, 26, 0.2);
+  --menu-dotted: rgba(107, 15, 26, 0.25);
+  --menu-border: rgba(107, 15, 26, 0.15);
+}
+
+[data-menu-theme='tomato'] {
+  --menu-primary: #B41E1D;
+  --menu-paper: #FCE8D2;
+  --menu-on-primary: #FCE8D2;
+  --menu-divider: rgba(180, 30, 29, 0.22);
+  --menu-dotted: rgba(180, 30, 29, 0.28);
+  --menu-border: rgba(180, 30, 29, 0.16);
+}
+
+/* Isolated full-bleed A4 print output for the paper menu sheet */
+#reval-print-menu-root {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 210mm !important;
+    height: 297mm !important;
+    background: #FFFFFF !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body > #root > *:not(#reval-print-menu-root) {
+    display: none !important;
+  }
+
+  #reval-print-menu-root {
+    display: flex !important;
+    position: fixed !important;
+    inset: 0 !important;
+    width: 210mm !important;
+    height: 297mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    break-inside: avoid !important;
+    page-break-after: avoid !important;
+    background: #FFFFFF !important;
+    align-items: stretch !important;
+    justify-content: stretch !important;
+    z-index: 99999 !important;
   }
 }

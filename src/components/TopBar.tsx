@@ -27,6 +27,7 @@ export function TopBar({
   const isBrand = !isOverview && (currentSlideIndex === 1 || currentSlideIndex === 2);
   const isLogo = !isOverview && (currentSlideIndex === 3 || currentSlideIndex === 5);
   const isMockups = !isOverview && currentSlideIndex >= 6 && currentSlideIndex <= 8;
+  const isMenu = !isOverview && currentSlideIndex === 9;
 
   return (
     <header className="h-14 sm:h-16 px-4 sm:px-8 flex items-center justify-between gap-8 bg-[#FBF9F5] border-b border-[#E2DBD2] shrink-0">
@@ -85,6 +86,17 @@ export function TopBar({
           }`}
         >
           ماکاپ‌ها
+        </button>
+        <button
+          type="button"
+          onClick={() => onJumpToSlide(9)}
+          className={`py-1 border-b-2 transition-colors whitespace-nowrap shrink-0 ${
+            isMenu
+              ? 'border-[#6B0F1A] text-[#6B0F1A]'
+              : 'border-transparent text-[#5C534E] hover:text-[#1C1917]'
+          }`}
+        >
+          منوی کافه
         </button>
       </nav>
 

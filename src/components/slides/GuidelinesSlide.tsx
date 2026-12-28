@@ -1,7 +1,11 @@
 import { useState } from 'react';
 import { Check, Download, LayoutGrid, Link2 } from 'lucide-react';
 import { FINAL_LOGO } from '../../data/brand';
-import { downloadColorPaletteSheet, downloadLogoPng } from '../../utils/assetExport';
+import {
+  downloadColorPaletteSheet,
+  downloadLogoPng,
+  downloadLogoSvg,
+} from '../../utils/assetExport';
 import { MaskedLogo } from '../MaskedLogo';
 import { SlideShell } from '../SlideShell';
 
@@ -13,33 +17,34 @@ interface GuidelinesSlideProps {
 
 const MINIMUM_SIZES = [
   {
-    channel: 'تابلو سردر و نمای اصلی',
+    channel: 'تابلو سردر',
     size: 'حداقل ۶۰ سانتی‌متر',
     note: 'حروف برجسته سفید یا آلومینیوم مات',
   },
   {
-    channel: 'استیکر وینیل شیشه',
+    channel: 'استیکر شیشه',
     size: 'حداقل ۲۴ سانتی‌متر',
-    note: 'برش دقیق وینیل مات سفید بدون کادر',
+    note: 'وینیل مات سفید بدون کادر',
   },
   {
-    channel: 'اسلیو لیوان بیرون‌بر',
+    channel: 'اسلیو لیوان',
     size: 'حداقل ۴.۵ سانتی‌متر',
-    note: 'چاپ سفید خالص روی اسلیو کرافت #6B0F1A',
+    note: 'چاپ سفید روی اسلیو #6B0F1A',
   },
   {
-    channel: 'گلدوزی پیشبند باریستا',
+    channel: 'گلدوزی پیشبند',
     size: 'حداقل ۹.۵ سانتی‌متر',
-    note: 'دوخت متراکم مستقیم روی پارچه کتان',
+    note: 'دوخت متراکم روی کتان',
   },
 ];
 
 const DOWNLOAD_ITEMS = [
   {
-    id: 'white',
-    label: 'PNG سفید (شفاف)',
+    id: 'cherry-bg',
+    label: 'PNG قرمز گیلاسی',
     color: '#FFFFFF',
-    filename: 'reval-logo-white-transparent.png',
+    backgroundHex: '#6B0F1A',
+    filename: 'reval-logo-cherry-bg.png',
   },
   {
     id: 'cherry',
@@ -54,12 +59,11 @@ const DOWNLOAD_ITEMS = [
     filename: 'reval-logo-charcoal-transparent.png',
   },
   {
-    id: 'avatar',
-    label: 'آواتار ۱۰۸۰×۱۰۸۰',
-    color: '#FFFFFF',
-    backgroundHex: '#6B0F1A',
-    squareSize: 1080,
-    filename: 'reval-avatar-cherry-1080.png',
+    id: 'svg',
+    label: 'SVG چاپ و برش',
+    color: '#6B0F1A',
+    filename: 'reval-logo-print-cut-vector.svg',
+    format: 'svg' as const,
   },
 ];
 
@@ -72,13 +76,21 @@ export function GuidelinesSlide({
 
   const triggerDownload = async (item: (typeof DOWNLOAD_ITEMS)[number]) => {
     try {
-      await downloadLogoPng({
-        src: FINAL_LOGO.src,
-        color: item.color,
-        filename: item.filename,
-        backgroundHex: item.backgroundHex,
-        squareSize: item.squareSize,
-      });
+      if ('format' in item && item.format === 'svg') {
+        await downloadLogoSvg({
+          src: FINAL_LOGO.src,
+          color: item.color,
+          filename: item.filename,
+        });
+      } else {
+        await downloadLogoPng({
+          src: FINAL_LOGO.src,
+          color: item.color,
+          filename: item.filename,
+          backgroundHex: 'backgroundHex' in item ? item.backgroundHex : undefined,
+          minWidth: 2400,
+        });
+      }
       setDoneKey(item.id);
       window.setTimeout(() => setDoneKey((prev) => (prev === item.id ? null : prev)), 1800);
     } catch {
@@ -94,10 +106,9 @@ export function GuidelinesSlide({
 
   return (
     <SlideShell
-      number="۱۰"
-      chapter="تحویل نهایی"
-      title="استانداردها و دانلود فایل‌های برند"
-      subtitle="حریم امن، حداقل ابعاد تولید و دانلود مستقیم تمام فایل‌های مورد نیاز چاپ، تابلو و تیم کافه روال."
+      number="۱۱"
+      chapter="تحویل"
+      title="استانداردها و تحویل نهایی"
     >
       <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
         <div className="lg:col-span-5 flex flex-col justify-between gap-5">
@@ -118,9 +129,8 @@ export function GuidelinesSlide({
                 />
               </div>
             </div>
-            <p className="mt-4 text-xs sm:text-sm text-[#5C534E] text-center max-w-sm leading-[1.8]">
-              فاصله خالی در چهار طرف نشان تجاری نباید از ارتفاع حروف{' '}
-              <span className="ltr-code font-bold text-[#1C1917]">RE</span> کمتر باشد.
+            <p className="mt-4 text-xs text-[#5C534E] text-center leading-[1.75]">
+              حداقل حریم امن برابر با ارتفاع <span className="ltr-code font-bold text-[#1C1917]">RE</span>.
             </p>
           </div>
         </div>
@@ -150,9 +160,7 @@ export function GuidelinesSlide({
           </div>
 
           <div className="pt-4 border-t border-[#E2DBD2]">
-            <h2 className="text-xs font-bold text-[#1C1917] mb-3">
-              بسته دانلود مستقیم برای مشتری و چاپخانه
-            </h2>
+            <h2 className="text-xs font-bold text-[#1C1917] mb-3">بسته دانلود نهایی</h2>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
               {DOWNLOAD_ITEMS.map((item) => (
                 <button
@@ -196,9 +204,9 @@ export function GuidelinesSlide({
 
           <div className="bg-[#6B0F1A] text-[#FAF6F0] rounded-md p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h3 className="text-sm font-bold">هویت بصری کافه روال آماده تولید است</h3>
+              <h3 className="text-sm font-bold">آماده تولید و اشتراک‌گذاری</h3>
               <p className="text-xs text-[#E6CDD0] mt-0.5">
-                لینک این ارائه نهایی را مستقیماً با تیم و مجریان چاپ به اشتراک بگذارید.
+                لینک این ارائه خلاصه را با تیم و چاپخانه به اشتراک بگذارید.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2.5 shrink-0">

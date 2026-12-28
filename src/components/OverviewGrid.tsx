@@ -87,11 +87,10 @@ function SlideThumbnailVisual({ slide }: { slide: SlideDefinition }) {
       );
     case 'variations':
       return (
-        <div className="w-full h-full grid grid-cols-2 grid-rows-2">
+        <div className="w-full h-full grid grid-cols-3">
           <div className="bg-[#6B0F1A]" />
-          <div className="bg-[#FBF9F5] border-b border-r border-[#E2DBD2]" />
           <div className="bg-[#1C1917]" />
-          <div className="bg-[#470206]" />
+          <div className="bg-[#F2EDE6] bg-[conic-gradient(#E2DBD2_90deg,#FBF9F5_90deg_180deg,#E2DBD2_180deg_270deg,#FBF9F5_270deg)] bg-[length:12px_12px]" />
         </div>
       );
     case 'storefronts':
@@ -115,6 +114,51 @@ function SlideThumbnailVisual({ slide }: { slide: SlideDefinition }) {
           <MockupImage src={APPAREL_MOCKUPS[2].src} alt="" fallbackTitle="ساک و یونیفرم" />
         </div>
       );
+    case 'menu':
+      return (
+        <div className="w-full h-full grid grid-cols-2">
+          <div className="bg-[#6B0F1A] p-2 flex items-center justify-center">
+            <div className="h-full aspect-[210/297] bg-[#FBF9F5] rounded-[3px] px-1 py-0.5 flex flex-col justify-between shadow-sm">
+              <span className="font-menu-en font-extrabold text-[8px] leading-none text-[#6B0F1A] text-center tracking-wide">
+                MENU
+              </span>
+              <div className="grid grid-cols-2 gap-0.5 flex-1 items-center my-0.5">
+                <div className="space-y-[1.5px]">
+                  <div className="h-[1.5px] w-full bg-[#6B0F1A]/80" />
+                  <div className="h-[1px] w-4/5 bg-[#6B0F1A]/40" />
+                  <div className="h-[1px] w-full bg-[#6B0F1A]/40" />
+                </div>
+                <div className="space-y-[1.5px]">
+                  <div className="h-[1.5px] w-full bg-[#6B0F1A]/80" />
+                  <div className="h-[1px] w-4/5 bg-[#6B0F1A]/40" />
+                  <div className="h-[1px] w-full bg-[#6B0F1A]/40" />
+                </div>
+              </div>
+              <div className="h-1.5 w-3/5 mx-auto bg-[#6B0F1A] rounded-[1.5px]" />
+            </div>
+          </div>
+          <div className="bg-[#8F1614] p-2 flex items-center justify-center">
+            <div className="h-full aspect-[210/297] bg-[#FCE8D2] rounded-[3px] px-1 py-0.5 flex flex-col justify-between shadow-sm">
+              <span className="font-menu-en font-extrabold text-[8px] leading-none text-[#B41E1D] text-center tracking-wide">
+                MENU
+              </span>
+              <div className="grid grid-cols-2 gap-0.5 flex-1 items-center my-0.5">
+                <div className="space-y-[1.5px]">
+                  <div className="h-[1.5px] w-full bg-[#B41E1D]/80" />
+                  <div className="h-[1px] w-4/5 bg-[#B41E1D]/40" />
+                  <div className="h-[1px] w-full bg-[#B41E1D]/40" />
+                </div>
+                <div className="space-y-[1.5px]">
+                  <div className="h-[1.5px] w-full bg-[#B41E1D]/80" />
+                  <div className="h-[1px] w-4/5 bg-[#B41E1D]/40" />
+                  <div className="h-[1px] w-full bg-[#B41E1D]/40" />
+                </div>
+              </div>
+              <div className="h-1.5 w-3/5 mx-auto bg-[#B41E1D] rounded-[1.5px]" />
+            </div>
+          </div>
+        </div>
+      );
     default:
       return (
         <div className="w-full h-full bg-[#6B0F1A] p-3.5 flex flex-col justify-center items-center text-center text-[#FAF6F0]">
@@ -131,7 +175,7 @@ export function OverviewGrid({ currentIndex, onSelectSlide, onClose }: OverviewG
       <div className="max-w-7xl mx-auto">
         <div className="flex items-end justify-between gap-4 pb-5 border-b border-[#E2DBD2]">
           <div>
-            <p className="text-xs text-[#5C534E] mb-1">کافه روال · ۱۰ اسلاید</p>
+            <p className="text-xs text-[#5C534E] mb-1">کافه روال · ۱۱ اسلاید</p>
             <h1 className="text-2xl sm:text-3xl font-bold text-[#1C1917]">
               نمای کلی ارائه
             </h1>

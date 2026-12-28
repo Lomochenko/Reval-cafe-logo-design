@@ -16,6 +16,7 @@ import { FinalLogoSlide } from './components/slides/FinalLogoSlide';
 import { GuidelinesSlide } from './components/slides/GuidelinesSlide';
 import { LockupVariationsSlide } from './components/slides/LockupVariationsSlide';
 import { LogoConceptSlide } from './components/slides/LogoConceptSlide';
+import { MenuSlide } from './components/slides/MenuSlide';
 import { PaletteEvolutionSlide } from './components/slides/PaletteEvolutionSlide';
 import { StorefrontMockupsSlide } from './components/slides/StorefrontMockupsSlide';
 import { MockupAsset, SLIDES } from './data/brand';
@@ -160,6 +161,8 @@ export default function App() {
         return <CupMockupSlide onOpenLightbox={setLightboxAsset} />;
       case 'apparel':
         return <ApparelMockupsSlide onOpenLightbox={setLightboxAsset} />;
+      case 'menu':
+        return <MenuSlide />;
       case 'guidelines':
         return (
           <GuidelinesSlide

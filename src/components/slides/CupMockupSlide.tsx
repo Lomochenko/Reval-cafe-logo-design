@@ -8,10 +8,10 @@ interface CupMockupSlideProps {
 }
 
 const CUP_SPECS = [
-  { label: 'جنس بدنه لیوان', value: 'کاغذ ضخیم مات در رنگ استخوانی گرم' },
-  { label: 'رنگ اسلیو کرافت', value: '#6B0F1A (قرمز گیلاسی روال)' },
-  { label: 'نوع چاپ لوگو', value: 'چاپ تک‌رنگ سفید خالص با کنتراست بالا' },
-  { label: 'درب بیرون‌بر', value: 'مشکی مات هماهنگ با عینک و خطوط نشان' },
+  { label: 'بدنه لیوان', value: 'کاغذ مات استخوانی' },
+  { label: 'اسلیو', value: '#6B0F1A' },
+  { label: 'چاپ لوگو', value: 'سفید خالص تک‌رنگ' },
+  { label: 'درب', value: 'مشکی مات' },
 ];
 
 export function CupMockupSlide({ onOpenLightbox }: CupMockupSlideProps) {
@@ -19,8 +19,8 @@ export function CupMockupSlide({ onOpenLightbox }: CupMockupSlideProps) {
     <SlideShell
       number="۰۸"
       chapter="بسته‌بندی"
-      title="ماکاپ لیوان و اسلیو بیرون‌بر"
-      subtitle="تجسم روزمره‌ترین نقطه تماس کافه روال در دست مشتریان؛ با همان لبخند طبیعی و آرام نشان اصلی."
+      title="لیوان و اسلیو بیرون‌بر"
+      subtitle="چاپ سفید روی اسلیو قرمز گیلاسی (#6B0F1A)."
     >
       <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch min-h-0">
         <button
@@ -48,19 +48,15 @@ export function CupMockupSlide({ onOpenLightbox }: CupMockupSlideProps) {
 
         <div className="lg:col-span-4 bg-[#F2EDE6] border border-[#E2DBD2] rounded-md p-6 flex flex-col justify-between gap-6">
           <div>
-            <p className="text-xs text-[#6B0F1A] font-semibold mb-2">مشخصات چاپ بسته‌بندی</p>
-            <p className="text-sm leading-[1.85] text-[#5C534E]">
-              {CUP_MOCKUP.specNote}
-            </p>
-
-            <dl className="mt-5 pt-4 border-t border-[#E2DBD2] divide-y divide-[#E2DBD2]">
+            <p className="text-xs text-[#6B0F1A] font-semibold mb-4">مشخصات چاپ</p>
+            <dl className="divide-y divide-[#E2DBD2]">
               {CUP_SPECS.map((item) => (
                 <div key={item.label} className="py-3 first:pt-0 last:pb-0">
                   <dt className="text-xs text-[#5C534E]">{item.label}</dt>
                   <dd className="mt-0.5 text-sm font-semibold text-[#1C1917]">
-                    {item.value.includes('#6B0F1A') ? (
+                    {item.value === '#6B0F1A' ? (
                       <>
-                        <span className="ltr-code font-mono text-[#6B0F1A]">#6B0F1A</span> · قرمز گیلاسی روال
+                        <span className="ltr-code font-mono text-[#6B0F1A]">#6B0F1A</span> · قرمز گیلاسی
                       </>
                     ) : (
                       item.value
@@ -72,7 +68,7 @@ export function CupMockupSlide({ onOpenLightbox }: CupMockupSlideProps) {
           </div>
 
           <p className="text-xs text-[#5C534E] pt-3 border-t border-[#E2DBD2] leading-relaxed">
-            پیشنهاد تولید: چاپ روی اسلیو کرافت بافت‌دار با رنگ یکدست #6B0F1A، خوانایی لوگو را حتی روی لیوان‌های سایز کوچک حفظ می‌کند.
+            {CUP_MOCKUP.specNote}
           </p>
         </div>
       </div>
